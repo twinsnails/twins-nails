@@ -1140,22 +1140,61 @@
       return url.toString();
     }
 
-    function updateLinks(total, hasDuo, lines) {
-      const shareUrl = getShareUrl();
-      const summary = lines.map(l => `• ${l.label} (${formatEur(l.price)})`).join("\n");
-      const hostedLinks = state.inspoItems.map(i => i.hostedUrl).filter(Boolean);
-      const photoLine = hostedLinks.length
-        ? `\nPhotos d'inspiration :\n${hostedLinks.map((u, i) => `${i + 1}. ${u}`).join("\n")}`
-        : "";
-      const text = encodeURIComponent(
-        `Bonjour Twins Nails ! Voici mon devis approximatif :\n${summary}\n${hasDuo ? `Remise Duo Mains + Pieds (M/L/XL) : −${formatEur(DUO_DISCOUNT)}\n` : ""}Total estimé : ${formatEur(total)}\nNote : tous les modèles ne sont pas inclus, tarif final à confirmer avec vous.${state.colorNote ? `\nCouleurs : ${state.colorNote}` : ""}${state.descNote ? `\nDescription : ${state.descNote}` : ""}${photoLine}\nVoir le devis : ${shareUrl}`
-      );
-      const href = WHATSAPP_NUMBER
-        ? `https://wa.me/${WHATSAPP_NUMBER}?text=${text}`
-        : `https://wa.me/?text=${text}`;
-      whatsappLink.href = href;
-      stickyWaBtn.href = href;
+    const shortUrlCache = new Map();
+let latestShareUrl = "";
+
+async function getShortUrl(longUrl) {
+  if (shortUrlCache.has(longUrl)) return shortUrlCache.get(longUrl);
+  try {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 3500);
+    const res = await fetch(
+      `https://tinyurl.com/api-create.php?url=${encodeURIComponent(longUrl)}`,
+      { signal: controller.signal }
+    );
+    clearTimeout(timer);
+    if (res.ok) {
+      const short = (await res.text()).trim();
+      if (short.startsWith("https://")) {
+        shortUrlCache.set(longUrl, short);
+        return short;
+      }
     }
+  } catch (_) {}
+  return longUrl;
+}
+
+function buildWhatsAppHref(shareUrl, total, hasDuo, lines) {
+  const summary = lines.map(l => `• ${l.label} (${formatEur(l.price)})`).join("\n");
+  const hostedLinks = state.inspoItems.map(i => i.hostedUrl).filter(Boolean);
+  const photoLine = hostedLinks.length
+    ? `\nPhotos d'inspiration :\n${hostedLinks.map((u, i) => `${i + 1}. ${u}`).join("\n")}`
+    : "";
+  const text = encodeURIComponent(
+    `Bonjour Twins Nails ! Voici mon devis approximatif :\n${summary}\n${hasDuo ? `Remise Duo Mains + Pieds (M/L/XL) : −${formatEur(DUO_DISCOUNT)}\n` : ""}Total estimé : ${formatEur(total)}\nNote : tous les modèles ne sont pas inclus, tarif final à confirmer avec vous.${state.colorNote ? `\nCouleurs : ${state.colorNote}` : ""}${state.descNote ? `\nDescription : ${state.descNote}` : ""}${photoLine}\nVoir le devis : ${shareUrl}`
+  );
+  return WHATSAPP_NUMBER
+    ? `https://wa.me/${WHATSAPP_NUMBER}?text=${text}`
+    : `https://wa.me/?text=${text}`;
+}
+
+function updateLinks(total, hasDuo, lines) {
+  const fullUrl = getShareUrl();
+  latestShareUrl = fullUrl;
+  const initialHref = buildWhatsAppHref(fullUrl, total, hasDuo, lines);
+  whatsappLink.href = initialHref;
+  stickyWaBtn.href = initialHref;
+
+  getShortUrl(fullUrl).then(shortUrl => {
+    if (shortUrl !== fullUrl && getShareUrl() === fullUrl) {
+      latestShareUrl = shortUrl;
+      const shortHref = buildWhatsAppHref(shortUrl, total, hasDuo, lines);
+      whatsappLink.href = shortHref;
+      stickyWaBtn.href = shortHref;
+    }
+  });
+}
+
 
     function render() {
       const isLarge = state.size === "M" || state.size === "L" || state.size === "XL";
