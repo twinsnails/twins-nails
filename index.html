@@ -1260,4 +1260,212 @@
 
     function encodeState() {
       const payload = {
-        sz
+        sz: state.size,
+        op: [...state.options],
+        ct: state.counters,
+        cn: state.colorNote,
+        dn: state.descNote,
+        rd: state.rdvDate,
+        rh: state.rdvHour,
+        phs: state.inspoItems.map(i => i.hostedUrl).filter(Boolean)
+      };
+      return btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
+    }
+
+    function getShareUrl() {
+      const url = new URL(window.location.href);
+      url.searchParams.set("s", encodeState());
+      return url.toString();
+    }
+
+    async function getShortUrl(longUrl) {
+      if (shortUrlCache.has(longUrl)) return shortUrlCache.get(longUrl);
+      try {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 3500);
+        const res = await fetch(
+          `https://tinyurl.com/api-create.php?url=${encodeURIComponent(longUrl)}`,
+          { signal: controller.signal }
+        );
+        clearTimeout(timer);
+        if (res.ok) {
+          const short = (await res.text()).trim();
+          if (short.startsWith("https://")) {
+            shortUrlCache.set(longUrl, short);
+            return short;
+          }
+        }
+      } catch (_) {}
+      return longUrl;
+    }
+
+    function buildWhatsAppHref(shareUrl, total, hasDuo, nightInfo, slotText, lines) {
+      const summary = lines.map(l => `• ${l.label} (${formatEur(l.price)})`).join("\n");
+      const hostedLinks = state.inspoItems.map(i => i.hostedUrl).filter(Boolean);
+      const photoLine = hostedLinks.length
+        ? `\nPhotos d'inspiration :\n${hostedLinks.map((u, i) => `${i + 1}. ${u}`).join("\n")}`
+        : "";
+      const slotLine = slotText ? `\nCréneau souhaité (à valider) : ${slotText}` : "";
+      const nightLine = nightInfo
+        ? `\nSupplément nuit : ${nightInfo.label} (+${formatEur(nightInfo.amount)})`
+        : "";
+      const text = encodeURIComponent(
+        `Bonjour Twins Nails ! Voici mon devis approximatif :\n${summary}${slotLine}${nightLine}\n${hasDuo ? `Remise Duo Mains + Pieds (M/L/XL) : −${formatEur(DUO_DISCOUNT)}\n` : ""}Total estimé : ${formatEur(total)}\nNote : tous les modèles ne sont pas inclus, tarif final à confirmer avec vous.${state.colorNote ? `\nCouleurs : ${state.colorNote}` : ""}${state.descNote ? `\nDescription : ${state.descNote}` : ""}${photoLine}\nVoir le devis : ${shareUrl}`
+      );
+      return WHATSAPP_NUMBER
+        ? `https://wa.me/${WHATSAPP_NUMBER}?text=${text}`
+        : `https://wa.me/?text=${text}`;
+    }
+
+    function updateLinks(total, hasDuo, nightInfo, slotText, lines) {
+      const fullUrl = getShareUrl();
+      latestShareUrl = fullUrl;
+      const initialHref = buildWhatsAppHref(fullUrl, total, hasDuo, nightInfo, slotText, lines);
+      whatsappLink.href = initialHref;
+      stickyWaBtn.href = initialHref;
+
+      getShortUrl(fullUrl).then(shortUrl => {
+        if (shortUrl !== fullUrl && getShareUrl() === fullUrl) {
+          latestShareUrl = shortUrl;
+          const shortHref = buildWhatsAppHref(shortUrl, total, hasDuo, nightInfo, slotText, lines);
+          whatsappLink.href = shortHref;
+          stickyWaBtn.href = shortHref;
+        }
+      });
+    }
+
+    function render() {
+      const isLarge = state.size === "M" || state.size === "L" || state.size === "XL";
+      const sizeBtn = state.size ? sizeButtons.find(b => b.dataset.size === state.size) : null;
+      const basePrice = sizeBtn ? Number(sizeBtn.dataset.price || 0) : 0;
+
+      sizeButtons.forEach(b => b.classList.toggle("active", state.size === b.dataset.size));
+
+      optionButtons.forEach(btn => {
+        const key = btn.dataset.key;
+        btn.classList.toggle("active", state.options.has(key));
+        const priceEl = document.getElementById(`price-${key}`);
+        if (priceEl && btn.dataset.priceLarge !== undefined) {
+          const val = isLarge ? Number(btn.dataset.priceLarge) : Number(btn.dataset.price);
+          priceEl.textContent = `+${val.toString().replace(".", ",")} €`;
+        }
+      });
+
+      const dateText = formatDateFr(state.rdvDate);
+      rdvDayLabel.textContent = dateText ? `Jour sélectionné : ${dateText}` : "";
+      rdvHourSelect.value = state.rdvHour || "";
+
+      const hourText = formatHourLabel(state.rdvHour);
+      const slotText = [dateText, hourText].filter(Boolean).join(" à ");
+
+      const niv1Label = document.getElementById("niv1-label");
+      const niv2Label = document.getElementById("niv2-label");
+      if (niv1Label) niv1Label.textContent = isLarge ? "+5 € en M/L/XL (Dégradé, Baby Boomer, Chrome)" : "+8 € en S (Dégradé, Baby Boomer, Chrome)";
+      if (niv2Label) niv2Label.textContent = isLarge ? "+9 € en M/L/XL (French, Baby Boomer, Fleur 3D)" : "+12 € en S (French, Baby Boomer, Fleur 3D)";
+
+      const lines = [];
+      let hasMains = false;
+      let hasPieds = false;
+
+      if (state.size) {
+        lines.push({ label: `Manucure ${state.size}`, price: basePrice });
+        hasMains = true;
+      }
+
+      optionButtons.forEach(btn => {
+        const key = btn.dataset.key;
+        if (!state.options.has(key) || key === "tarif_nuit") return;
+        const group = btn.dataset.group;
+        if (group === "pieds") hasPieds = true;
+        if (group === "mains") hasMains = true;
+        const val = isLarge && btn.dataset.priceLarge !== undefined
+          ? Number(btn.dataset.priceLarge)
+          : Number(btn.dataset.price || 0);
+        const title = btn.querySelector("strong")?.textContent || key;
+        lines.push({ label: title, price: val });
+      });
+
+      COUNTER_DEFS.forEach(def => {
+        const qty = state.counters[def.key] || 0;
+        const valEl = document.getElementById(`cnt-val-${def.key}`);
+        if (valEl) valEl.textContent = String(qty);
+        if (qty > 0) {
+          lines.push({ label: `${def.label} ×${qty}`, price: qty * def.price });
+        }
+      });
+
+      let total = lines.reduce((acc, item) => acc + item.price, 0);
+      const hasDuo = isLarge && hasMains && hasPieds;
+      if (hasDuo) total = Math.max(0, total - DUO_DISCOUNT);
+
+      let nightInfo = null;
+      const nightAmount = getNightSupplement(state.rdvHour);
+      if (nightAmount > 0) {
+        nightInfo = { label: `Supplément nuit (${hourText})`, amount: nightAmount };
+        total += nightAmount;
+      } else if (state.options.has("tarif_nuit")) {
+        nightInfo = { label: "Supplément nuit (18h00)", amount: 5 };
+        total += 5;
+      }
+
+      const linesHtml = lines
+        .map(item => `<div class="recap-item"><span>${item.label}</span><span>${formatEur(item.price)}</span></div>`)
+        .join("");
+      const slotHtml = slotText
+        ? `<div class="recap-item"><span>Créneau demandé</span><span>${slotText}</span></div>`
+        : "";
+      const nightHtml = nightInfo
+        ? `<div class="recap-item night"><span>${nightInfo.label}</span><span>+${formatEur(nightInfo.amount)}</span></div>`
+        : "";
+      const duoHtml = hasDuo
+        ? `<div class="recap-item discount"><span>Remise Duo Mains + Pieds (M/L/XL)</span><span>−${formatEur(DUO_DISCOUNT)}</span></div>`
+        : "";
+
+      recapList.innerHTML = (linesHtml || slotHtml || nightHtml)
+        ? `${linesHtml}${slotHtml}${nightHtml}${duoHtml}`
+        : `<div class="recap-item"><span>Aucune prestation sélectionnée</span><span>0,00 €</span></div>`;
+
+      const formatted = formatEur(total);
+      totalDisplay.textContent = formatted;
+      stickyTotalVal.textContent = formatted;
+      stickyDuoNote.textContent = hasDuo ? `Duo −${formatEur(DUO_DISCOUNT)} appliqué` : "";
+
+      updateLinks(total, hasDuo, nightInfo, slotText, lines);
+    }
+
+    copyLinkBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(latestShareUrl || getShareUrl());
+        copyStatus.textContent = "Lien copié !";
+        setTimeout(() => { copyStatus.textContent = ""; }, 1800);
+      } catch (_) {
+        copyStatus.textContent = "Copie impossible sur ce navigateur.";
+      }
+    });
+
+    try {
+      const s = new URLSearchParams(window.location.search).get("s");
+      if (s) {
+        const parsed = JSON.parse(decodeURIComponent(escape(atob(s))));
+        state.size = parsed.sz || null;
+        if (Array.isArray(parsed.op)) state.options = new Set(parsed.op);
+        if (parsed.ct && typeof parsed.ct === "object") state.counters = { ...state.counters, ...parsed.ct };
+        if (parsed.cn) { state.colorNote = parsed.cn; colorNoteInput.value = parsed.cn; }
+        if (parsed.dn) { state.descNote = parsed.dn; descNoteInput.value = parsed.dn; }
+        if (parsed.rd) { state.rdvDate = parsed.rd; rdvDateInput.value = parsed.rd; }
+        if (parsed.rh) { state.rdvHour = String(parsed.rh); rdvHourSelect.value = state.rdvHour; }
+        const urls = Array.isArray(parsed.phs) ? parsed.phs : (parsed.ph ? [parsed.ph] : []);
+        if (urls.length) {
+          state.inspoItems = urls.slice(0, 3).map((u, i) => ({ name: `photo-${i + 1}`, localUrl: "", hostedUrl: u }));
+          inspoStatus.textContent = `${state.inspoItems.length} photo(s) envoyée(s) par la cliente :`;
+          renderInspoPreview();
+        }
+        state.readonly = true;
+        document.body.classList.add("readonly-mode");
+      }
+    } catch (_) {}
+
+    render();
+  </script>
+</body>
+</html>
