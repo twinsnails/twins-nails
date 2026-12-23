@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Twins Nails — Devis &amp; Réservation</title>
   <style>
+    :root {
       --bg: #fdf6f4;
       --card: #fffaf9;
       --rose: #e8b4b8;
@@ -636,7 +637,7 @@
       <a href="#depose">Dépose</a>
       <a href="#reserver">Réserver</a>
       <a href="#comment-ca-marche">Comment ça marche ?</a>
-      <a href="#infos">Fidélité &amp; Avis</a>
+      <a href="#infos">Fidélité &amp; Garantie</a>
     </nav>
   </header>
 
@@ -726,6 +727,12 @@
       <h3>2. Techniques &amp; Effets cumulables</h3>
       <div class="options-grid">
         <button type="button" class="option-pill" data-key="vernis_couleur_unie" data-group="mains" data-price="5"><strong>Vernis couleur unie</strong><span>+5 €</span></button>
+        <button type="button" class="option-pill" data-key="degrade" data-group="mains" data-price="3" data-price-large="1.5">
+          <strong>Dégradé</strong><span id="price-degrade">+3 €</span>
+        </button>
+        <button type="button" class="option-pill" data-key="chrome" data-group="mains" data-price="3" data-price-large="1.5">
+          <strong>Chrome</strong><span id="price-chrome">+3 €</span>
+        </button>
         <button type="button" class="option-pill" data-key="french" data-group="mains" data-price="5" data-price-large="3">
           <div class="option-pill-row"><div><strong>French</strong><span id="price-french">+5 €</span></div><img class="option-thumb" src="french.jpg" alt="French" /></div>
         </button>
@@ -777,8 +784,7 @@
       <h2>Pédicure</h2>
       <div class="options-grid">
         <button type="button" class="option-pill" data-key="vernis_naturels_pieds" data-group="pieds" data-price="25"><strong>Vernis sur ongles naturels</strong><span>25 € — Couleur à préciser</span></button>
-        <button type="button" class="option-pill" data-key="pose_pedicure_complet" data-group="pieds" data-price="30"><strong>Pose pédicure complet</strong><span>30 € — French incluse</span></button>
-        <button type="button" class="option-pill" data-key="pose_pieds" data-group="pieds" data-price="20"><strong>Vernis simple pose pieds</strong><span>20 €</span></button>
+        <button type="button" class="option-pill" data-key="pose_pedicure_complet" data-group="pieds" data-price="29"><strong>Pose pédicure complet</strong><span>29 € — Couleur unie incluse</span></button>
         <button type="button" class="option-pill" data-key="pieds_french_reverse" data-group="pieds" data-price="5"><strong>French reverse</strong><span>+5 €</span></button>
         <button type="button" class="option-pill" data-key="pieds_animal" data-group="pieds" data-price="3"><strong>Effet animal</strong><span>+3 €</span></button>
         <button type="button" class="option-pill option-span-full" data-key="pieds_strass" data-group="pieds" data-price="0" style="background:#f9efed; border-color:#ead5d1;">
@@ -913,7 +919,7 @@
           <div class="guide-list">
             <div class="guide-step">
               <strong>1. Taille &amp; designs</strong>
-              Sélectionnez une taille uniquement si besoin (cliquez à nouveau pour décocher), puis ajoutez vos envies (vernis couleur unie, French, effet léopard, zèbre, relief, chrome ou fleur 3D).
+              Sélectionnez une taille uniquement si besoin (cliquez à nouveau pour décocher), puis ajoutez vos envies (vernis couleur unie, dégradé, chrome, French, effet léopard, zèbre, relief ou fleur 3D).
             </div>
             <div class="guide-step">
               <strong>2. Prestations &amp; pieds</strong>
@@ -972,7 +978,7 @@
         <p><strong>Devis approximatif :</strong> tous les modèles ne sont pas inclus dans la base tarifaire (ni en S ni en M/L/XL). Le tarif final dépend de la complexité du modèle et est confirmé par Twins Nails sur WhatsApp ou message privé.</p>
       </div>
 
-      <h2 style="margin-top:12px;">Fidélité, Parrainage, Garantie &amp; Avis</h2>
+      <h2 style="margin-top:12px;">Fidélité, Parrainage &amp; Garantie</h2>
       <div class="grid-auto">
         <div class="info-box">
           <h3>Fidélité</h3>
@@ -985,10 +991,6 @@
         <div class="info-box">
           <h3>Garantie 3 semaines</h3>
           <p>Si une pose saute avant 3 semaines, revenez : <strong>elle est refaite gratuitement</strong>.</p>
-        </div>
-        <div class="info-box">
-          <h3>Avis clients (cumul)</h3>
-          <p>Chaque avis laissé après votre pose se <strong>cumule</strong> vers un soin ou une remise sur votre prochaine prestation.</p>
         </div>
       </div>
     </section>
@@ -1018,7 +1020,7 @@
       { key: "cnt_strass_gros", label: "Gros strass", price: 1 },
       { key: "cnt_fleur_3d", label: "Fleur 3D", price: 2 },
       { key: "cnt_charm", label: "Charm / Bijou", price: 1.5 },
-      { key: "cnt_ongle_casse", label: "Réparation ongle", price: 3 }
+      { key: "cnt_ongle_casse", label: "Réparation ongle", price: 0 }
     ];
 
     const state = {
