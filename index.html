@@ -148,7 +148,9 @@
     body.readonly-mode .option-pill,
     body.readonly-mode .counter-controls button,
     body.readonly-mode #inspo-photo,
-    body.readonly-mode #reset-btn {
+    body.readonly-mode #reset-btn,
+    body.readonly-mode #rdv-date,
+    body.readonly-mode #rdv-hour {
       pointer-events: none;
       opacity: 0.85;
     }
@@ -378,6 +380,29 @@
     }
     .option-span-full { grid-column: 1 / -1; }
 
+    .schedule-box {
+      background: #fff;
+      border: 1.5px solid var(--rose-dark);
+      border-radius: 12px;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+    .schedule-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .schedule-note {
+      margin-top: 6px;
+      font-size: 0.7rem;
+      color: var(--bordeaux);
+      background: var(--accent-bg);
+      padding: 6px 8px;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+
     .counter-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -447,7 +472,7 @@
       margin-bottom: 4px;
     }
     .inspo-card a { color: var(--bordeaux); font-weight: 700; }
-    .text-input, .textarea-input {
+    .text-input, .textarea-input, .select-input {
       width: 100%;
       padding: 8px 10px;
       border: 1.5px solid var(--border);
@@ -486,6 +511,7 @@
       border-bottom: 1px dashed #f0ddd9;
     }
     .recap-item.discount { color: var(--rose-dark); font-weight: 700; }
+    .recap-item.night { color: var(--bordeaux); font-weight: 700; }
     .recap-footer {
       display: flex;
       justify-content: space-between;
@@ -679,7 +705,7 @@
 
     <section id="manucure" class="card scroll-section">
       <h2>Manucure</h2>
-      <p class="sub">1. Choisissez votre longueur (base unie incluse) :</p>
+      <p class="sub">1. Choisissez votre longueur (optionnel — cliquez à nouveau pour désélectionner) :</p>
       <div class="options-grid cols-4" id="size-options">
         <button type="button" class="option-pill" data-size="S" data-price="25"><strong>S</strong><span>25 €</span></button>
         <button type="button" class="option-pill" data-size="M" data-price="35"><strong>M</strong><span>35 €</span></button>
@@ -689,9 +715,10 @@
 
       <h3 id="gainage-section" class="scroll-section">Gainage &amp; Prestations complémentaires</h3>
       <div class="options-grid">
+        <button type="button" class="option-pill" data-key="vernis_naturels_mains" data-group="mains" data-price="25"><strong>Vernis sur ongles naturels</strong><span>25 € — Couleur à préciser</span></button>
         <button type="button" class="option-pill" data-key="gainage" data-group="mains" data-price="25"><strong>Gainage</strong><span>25 €</span></button>
         <button type="button" class="option-pill" data-key="massage_mains" data-group="mains" data-price="3"><strong>Massage mains</strong><span>+3 €</span></button>
-        <button type="button" class="option-pill" data-key="tarif_nuit" data-group="neutral" data-price="0"><strong>Tarif de nuit</strong><span>Par message privé</span></button>
+        <button type="button" class="option-pill" data-key="tarif_nuit" data-group="neutral" data-price="0"><strong>Prestation de nuit</strong><span>18h–00h (+5 € / heure)</span></button>
         <button type="button" class="option-pill option-span-full" data-key="remplissage" data-group="mains" data-price="12" style="background:#f9efed;">
           <strong>Remplissage</strong><span>+12 € — Semi-dépose + pose incluse</span>
         </button>
@@ -699,6 +726,7 @@
 
       <h3>2. Techniques &amp; Effets cumulables</h3>
       <div class="options-grid">
+        <button type="button" class="option-pill" data-key="vernis_couleur_unie" data-group="mains" data-price="5"><strong>Vernis couleur unie</strong><span>+5 €</span></button>
         <button type="button" class="option-pill" data-key="french" data-group="mains" data-price="5" data-price-large="3">
           <div class="option-pill-row"><div><strong>French</strong><span id="price-french">+5 €</span></div><img class="option-thumb" src="french.jpg" alt="French" /></div>
         </button>
@@ -749,6 +777,7 @@
     <section id="pedicure" class="card scroll-section">
       <h2>Pédicure</h2>
       <div class="options-grid">
+        <button type="button" class="option-pill" data-key="vernis_naturels_pieds" data-group="pieds" data-price="25"><strong>Vernis sur ongles naturels</strong><span>25 € — Couleur à préciser</span></button>
         <button type="button" class="option-pill" data-key="pose_pedicure_complet" data-group="pieds" data-price="30"><strong>Pose pédicure complet</strong><span>30 € — French incluse</span></button>
         <button type="button" class="option-pill" data-key="pose_pieds" data-group="pieds" data-price="20"><strong>Vernis simple pose pieds</strong><span>20 €</span></button>
         <button type="button" class="option-pill" data-key="pieds_french_reverse" data-group="pieds" data-price="5"><strong>French reverse</strong><span>+5 €</span></button>
@@ -793,8 +822,52 @@
     </section>
 
     <section id="reserver" class="card scroll-section">
-      <h2>Photos d'inspiration (max 3) &amp; Couleur / Description</h2>
-      <p class="sub">Ajoutez jusqu'à 3 modèles (envoyés sur ImgBB) et précisez vos couleurs et détails.</p>
+      <h2>Créneau souhaité, Photos d'inspiration &amp; Détails</h2>
+      <p class="sub">Choisissez votre jour et heure (du lundi au dimanche, de 8h à minuit). Le créneau est envoyé sur WhatsApp pour validation.</p>
+
+      <div class="schedule-box">
+        <strong style="color:var(--bordeaux);font-size:0.84rem;">Date et heure souhaitées (Lundi – Dimanche, 8h à minuit)</strong>
+        <div class="schedule-grid">
+          <div>
+            <label for="rdv-date" class="status-note" style="display:block;margin-bottom:4px;">Date du rendez-vous</label>
+            <input type="date" id="rdv-date" class="text-input" />
+            <div class="help-note" id="rdv-day-label"></div>
+          </div>
+          <div>
+            <label for="rdv-hour" class="status-note" style="display:block;margin-bottom:4px;">Heure souhaitée</label>
+            <select id="rdv-hour" class="select-input">
+              <option value="">-- Choisir une heure --</option>
+              <optgroup label="Matin (08h – 11h)">
+                <option value="8">08h00</option>
+                <option value="9">09h00</option>
+                <option value="10">10h00</option>
+                <option value="11">11h00</option>
+              </optgroup>
+              <optgroup label="Après-midi (12h – 17h)">
+                <option value="12">12h00</option>
+                <option value="13">13h00</option>
+                <option value="14">14h00</option>
+                <option value="15">15h00</option>
+                <option value="16">16h00</option>
+                <option value="17">17h00</option>
+              </optgroup>
+              <optgroup label="Soirée / Tarif de nuit (18h – 00h)">
+                <option value="18">18h00 (+5 €)</option>
+                <option value="19">19h00 (+10 €)</option>
+                <option value="20">20h00 (+15 €)</option>
+                <option value="21">21h00 (+20 €)</option>
+                <option value="22">22h00 (+25 €)</option>
+                <option value="23">23h00 (+30 €)</option>
+                <option value="24">00h00 / minuit (+35 €)</option>
+              </optgroup>
+            </select>
+          </div>
+        </div>
+        <div class="schedule-note">
+          Tarif de nuit à partir de 18h : +5 € dès 18h, puis +5 € par heure jusqu'à minuit (18h : +5 € • 19h : +10 € • 20h : +15 € • 21h : +20 € • 22h : +25 € • 23h : +30 € • 00h : +35 €). Créneau à valider sur WhatsApp.
+        </div>
+      </div>
+
       <div class="grid-auto" style="margin-bottom: 10px;">
         <div class="file-input-wrap">
           <input type="file" id="inspo-photo" accept="image/*" multiple />
@@ -841,19 +914,19 @@
           <div class="guide-list">
             <div class="guide-step">
               <strong>1. Taille &amp; designs</strong>
-              Commencez par choisir votre taille, puis ajoutez vos envies (French, effet léopard, zèbre, relief, chrome ou fleur 3D).
+              Sélectionnez une taille uniquement si besoin (cliquez à nouveau pour décocher), puis ajoutez vos envies (vernis couleur unie, French, effet léopard, zèbre, relief, chrome ou fleur 3D).
             </div>
             <div class="guide-step">
               <strong>2. Prestations &amp; pieds</strong>
-              Ajoutez vos prestations complémentaires (gainage, remplissage, pédicure, soin des pieds ou dépose).
+              Ajoutez vos prestations complémentaires (vernis sur ongles naturels, gainage, remplissage, pédicure, soin des pieds ou dépose).
             </div>
             <div class="guide-step">
-              <strong>3. Avantages automatiques</strong>
-              Dès la taille M (M, L et XL), une réduction de −3 € s'applique sur les options éligibles, et mains + pieds ensemble déduisent −3 € en duo (pas de remise duo en taille S).
+              <strong>3. Date, heure &amp; nuit (8h–00h)</strong>
+              Choisissez votre créneau du lundi au dimanche entre 8h et minuit. À partir de 18h, le supplément nuit (+5 € dès 18h, puis +5 € / heure) s'ajoute automatiquement.
             </div>
             <div class="guide-step">
-              <strong>4. Inspirations &amp; accompagnement</strong>
-              Ajoutez jusqu'à 3 photos d'inspiration, votre couleur et votre description. Vous pouvez venir accompagnée sans prévenir.
+              <strong>4. Validation WhatsApp</strong>
+              Ajoutez jusqu'à 3 photos d'inspiration, votre couleur et envoyez la demande sur WhatsApp pour validation définitive du créneau.
             </div>
           </div>
         </div>
@@ -889,7 +962,7 @@
             <li><strong>Retard :</strong> 10 min max. Au-delà, vous avez le choix entre une majoration de 5 € ou annuler le rendez-vous.</li>
             <li><strong>Annulation sans prévenir = personne blacklistée.</strong></li>
             <li><strong>Accompagnante :</strong> votre accompagnante est la bienvenue, même sans prévenir.</li>
-            <li><strong>Horaires &amp; tarifs de nuit :</strong> par message privé.</li>
+            <li><strong>Horaires :</strong> lundi au dimanche, 8h à minuit (tarif de nuit dès 18h : +5 € / heure).</li>
             <li><strong>Animaux :</strong> non acceptés.</li>
           </ul>
         </div>
@@ -950,11 +1023,13 @@
     ];
 
     const state = {
-      size: "S",
+      size: null,
       options: new Set(),
       counters: {},
       colorNote: "",
       descNote: "",
+      rdvDate: "",
+      rdvHour: "",
       inspoItems: [],
       readonly: false
     };
@@ -972,10 +1047,16 @@
     const copyStatus = document.getElementById("copy-status");
     const colorNoteInput = document.getElementById("color-note");
     const descNoteInput = document.getElementById("desc-note");
+    const rdvDateInput = document.getElementById("rdv-date");
+    const rdvDayLabel = document.getElementById("rdv-day-label");
+    const rdvHourSelect = document.getElementById("rdv-hour");
     const inspoInput = document.getElementById("inspo-photo");
     const inspoStatus = document.getElementById("inspo-status");
     const inspoPreview = document.getElementById("inspo-preview");
     const guideDetails = document.getElementById("guide-details");
+
+    const shortUrlCache = new Map();
+    let latestShareUrl = "";
 
     document.getElementById("menu-toggle").addEventListener("click", () => {
       document.getElementById("drawer").classList.toggle("open");
@@ -1017,7 +1098,8 @@
     sizeButtons.forEach(btn => {
       btn.addEventListener("click", () => {
         if (state.readonly) return;
-        state.size = btn.dataset.size;
+        const clicked = btn.dataset.size;
+        state.size = state.size === clicked ? null : clicked;
         render();
       });
     });
@@ -1026,8 +1108,15 @@
       btn.addEventListener("click", () => {
         if (state.readonly) return;
         const key = btn.dataset.key;
-        if (state.options.has(key)) state.options.delete(key);
-        else state.options.add(key);
+        if (state.options.has(key)) {
+          state.options.delete(key);
+        } else {
+          state.options.add(key);
+          if (key === "tarif_nuit" && (!state.rdvHour || Number(state.rdvHour) < 18)) {
+            state.rdvHour = "18";
+            rdvHourSelect.value = "18";
+          }
+        }
         render();
       });
     });
@@ -1041,6 +1130,49 @@
       state.descNote = descNoteInput.value.trim();
       render();
     });
+
+    rdvDateInput.addEventListener("change", () => {
+      if (state.readonly) return;
+      state.rdvDate = rdvDateInput.value;
+      render();
+    });
+
+    rdvHourSelect.addEventListener("change", () => {
+      if (state.readonly) return;
+      state.rdvHour = rdvHourSelect.value;
+      if (state.rdvHour && Number(state.rdvHour) >= 18) {
+        state.options.add("tarif_nuit");
+      } else if (state.rdvHour && Number(state.rdvHour) < 18) {
+        state.options.delete("tarif_nuit");
+      }
+      render();
+    });
+
+    function formatDateFr(isoDate) {
+      if (!isoDate) return "";
+      const [y, m, d] = isoDate.split("-").map(Number);
+      if (!y || !m || !d) return isoDate;
+      const dt = new Date(y, m - 1, d);
+      return dt.toLocaleDateString("fr-FR", {
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+      });
+    }
+
+    function formatHourLabel(hourVal) {
+      const h = Number(hourVal);
+      if (!h) return "";
+      return h === 24 ? "00h00 (minuit)" : `${String(h).padStart(2, "0")}h00`;
+    }
+
+    function getNightSupplement(hourVal) {
+      const h = Number(hourVal);
+      if (!h || h < 18) return 0;
+      const clamped = Math.min(24, h);
+      return 5 + (clamped - 18) * 5;
+    }
 
     function renderInspoPreview() {
       inspoPreview.innerHTML = state.inspoItems.map((item, idx) => {
@@ -1103,14 +1235,18 @@
 
     document.getElementById("reset-btn").addEventListener("click", () => {
       if (state.readonly) return;
-      state.size = "S";
+      state.size = null;
       state.options.clear();
       COUNTER_DEFS.forEach(d => { state.counters[d.key] = 0; });
       state.colorNote = "";
       state.descNote = "";
+      state.rdvDate = "";
+      state.rdvHour = "";
       state.inspoItems = [];
       colorNoteInput.value = "";
       descNoteInput.value = "";
+      rdvDateInput.value = "";
+      rdvHourSelect.value = "";
       inspoInput.value = "";
       inspoStatus.textContent = "";
       inspoStatus.classList.remove("err");
@@ -1124,173 +1260,4 @@
 
     function encodeState() {
       const payload = {
-        sz: state.size,
-        op: [...state.options],
-        ct: state.counters,
-        cn: state.colorNote,
-        dn: state.descNote,
-        phs: state.inspoItems.map(i => i.hostedUrl).filter(Boolean)
-      };
-      return btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
-    }
-
-    function getShareUrl() {
-      const url = new URL(window.location.href);
-      url.searchParams.set("s", encodeState());
-      return url.toString();
-    }
-
-    const shortUrlCache = new Map();
-let latestShareUrl = "";
-
-async function getShortUrl(longUrl) {
-  if (shortUrlCache.has(longUrl)) return shortUrlCache.get(longUrl);
-  try {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 3500);
-    const res = await fetch(
-      `https://tinyurl.com/api-create.php?url=${encodeURIComponent(longUrl)}`,
-      { signal: controller.signal }
-    );
-    clearTimeout(timer);
-    if (res.ok) {
-      const short = (await res.text()).trim();
-      if (short.startsWith("https://")) {
-        shortUrlCache.set(longUrl, short);
-        return short;
-      }
-    }
-  } catch (_) {}
-  return longUrl;
-}
-
-function buildWhatsAppHref(shareUrl, total, hasDuo, lines) {
-  const summary = lines.map(l => `• ${l.label} (${formatEur(l.price)})`).join("\n");
-  const hostedLinks = state.inspoItems.map(i => i.hostedUrl).filter(Boolean);
-  const photoLine = hostedLinks.length
-    ? `\nPhotos d'inspiration :\n${hostedLinks.map((u, i) => `${i + 1}. ${u}`).join("\n")}`
-    : "";
-  const text = encodeURIComponent(
-    `Bonjour Twins Nails ! Voici mon devis approximatif :\n${summary}\n${hasDuo ? `Remise Duo Mains + Pieds (M/L/XL) : −${formatEur(DUO_DISCOUNT)}\n` : ""}Total estimé : ${formatEur(total)}\nNote : tous les modèles ne sont pas inclus, tarif final à confirmer avec vous.${state.colorNote ? `\nCouleurs : ${state.colorNote}` : ""}${state.descNote ? `\nDescription : ${state.descNote}` : ""}${photoLine}\nVoir le devis : ${shareUrl}`
-  );
-  return WHATSAPP_NUMBER
-    ? `https://wa.me/${WHATSAPP_NUMBER}?text=${text}`
-    : `https://wa.me/?text=${text}`;
-}
-
-function updateLinks(total, hasDuo, lines) {
-  const fullUrl = getShareUrl();
-  latestShareUrl = fullUrl;
-  const initialHref = buildWhatsAppHref(fullUrl, total, hasDuo, lines);
-  whatsappLink.href = initialHref;
-  stickyWaBtn.href = initialHref;
-
-  getShortUrl(fullUrl).then(shortUrl => {
-    if (shortUrl !== fullUrl && getShareUrl() === fullUrl) {
-      latestShareUrl = shortUrl;
-      const shortHref = buildWhatsAppHref(shortUrl, total, hasDuo, lines);
-      whatsappLink.href = shortHref;
-      stickyWaBtn.href = shortHref;
-    }
-  });
-}
-
-
-    function render() {
-      const isLarge = state.size === "M" || state.size === "L" || state.size === "XL";
-      const sizeBtn = sizeButtons.find(b => b.dataset.size === state.size) || sizeButtons[0];
-      const basePrice = Number(sizeBtn.dataset.price || 0);
-
-      sizeButtons.forEach(b => b.classList.toggle("active", b.dataset.size === state.size));
-
-      optionButtons.forEach(btn => {
-        const key = btn.dataset.key;
-        btn.classList.toggle("active", state.options.has(key));
-        const priceEl = document.getElementById(`price-${key}`);
-        if (priceEl && btn.dataset.priceLarge !== undefined) {
-          const val = isLarge ? Number(btn.dataset.priceLarge) : Number(btn.dataset.price);
-          priceEl.textContent = `+${val.toString().replace(".", ",")} €`;
-        }
-      });
-
-      const niv1Label = document.getElementById("niv1-label");
-      const niv2Label = document.getElementById("niv2-label");
-      if (niv1Label) niv1Label.textContent = isLarge ? "+5 € en M/L/XL (Dégradé, Baby Boomer, Chrome)" : "+8 € en S (Dégradé, Baby Boomer, Chrome)";
-      if (niv2Label) niv2Label.textContent = isLarge ? "+9 € en M/L/XL (French, Baby Boomer, Fleur 3D)" : "+12 € en S (French, Baby Boomer, Fleur 3D)";
-
-      const lines = [{ label: `Manucure ${state.size}`, price: basePrice }];
-      let hasMains = true;
-      let hasPieds = false;
-
-      optionButtons.forEach(btn => {
-        const key = btn.dataset.key;
-        if (!state.options.has(key)) return;
-        const group = btn.dataset.group;
-        if (group === "pieds") hasPieds = true;
-        if (group === "mains") hasMains = true;
-        const val = isLarge && btn.dataset.priceLarge !== undefined
-          ? Number(btn.dataset.priceLarge)
-          : Number(btn.dataset.price || 0);
-        const title = btn.querySelector("strong")?.textContent || key;
-        lines.push({ label: title, price: val });
-      });
-
-      COUNTER_DEFS.forEach(def => {
-        const qty = state.counters[def.key] || 0;
-        const valEl = document.getElementById(`cnt-val-${def.key}`);
-        if (valEl) valEl.textContent = String(qty);
-        if (qty > 0) {
-          lines.push({ label: `${def.label} ×${qty}`, price: qty * def.price });
-        }
-      });
-
-      let total = lines.reduce((acc, item) => acc + item.price, 0);
-      const hasDuo = isLarge && hasMains && hasPieds;
-      if (hasDuo) total = Math.max(0, total - DUO_DISCOUNT);
-
-      recapList.innerHTML = lines
-        .map(item => `<div class="recap-item"><span>${item.label}</span><span>${formatEur(item.price)}</span></div>`)
-        .join("") + (hasDuo ? `<div class="recap-item discount"><span>Remise Duo Mains + Pieds (M/L/XL)</span><span>−${formatEur(DUO_DISCOUNT)}</span></div>` : "");
-
-      const formatted = formatEur(total);
-      totalDisplay.textContent = formatted;
-      stickyTotalVal.textContent = formatted;
-      stickyDuoNote.textContent = hasDuo ? `Duo −${formatEur(DUO_DISCOUNT)} appliqué` : "";
-
-      updateLinks(total, hasDuo, lines);
-    }
-
-    copyLinkBtn.addEventListener("click", async () => {
-      try {
-        await navigator.clipboard.writeText(getShareUrl());
-        copyStatus.textContent = "Lien copié !";
-        setTimeout(() => { copyStatus.textContent = ""; }, 1800);
-      } catch (_) {
-        copyStatus.textContent = "Copie impossible sur ce navigateur.";
-      }
-    });
-
-    try {
-      const s = new URLSearchParams(window.location.search).get("s");
-      if (s) {
-        const parsed = JSON.parse(decodeURIComponent(escape(atob(s))));
-        if (parsed.sz) state.size = parsed.sz;
-        if (Array.isArray(parsed.op)) state.options = new Set(parsed.op);
-        if (parsed.ct && typeof parsed.ct === "object") state.counters = { ...state.counters, ...parsed.ct };
-        if (parsed.cn) { state.colorNote = parsed.cn; colorNoteInput.value = parsed.cn; }
-        if (parsed.dn) { state.descNote = parsed.dn; descNoteInput.value = parsed.dn; }
-        const urls = Array.isArray(parsed.phs) ? parsed.phs : (parsed.ph ? [parsed.ph] : []);
-        if (urls.length) {
-          state.inspoItems = urls.slice(0, 3).map((u, i) => ({ name: `photo-${i + 1}`, localUrl: "", hostedUrl: u }));
-          inspoStatus.textContent = `${state.inspoItems.length} photo(s) envoyée(s) par la cliente :`;
-          renderInspoPreview();
-        }
-        state.readonly = true;
-        document.body.classList.add("readonly-mode");
-      }
-    } catch (_) {}
-
-    render();
-  </script>
-</body>
-</html>
+        sz
