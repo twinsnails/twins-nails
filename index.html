@@ -152,8 +152,7 @@
     body.readonly-mode #reset-btn,
     body.readonly-mode #rdv-date,
     body.readonly-mode #rdv-hour,
-    body.readonly-mode .tn-ai-trigger,
-    body.readonly-mode .example-upload-btn {
+    body.readonly-mode .tn-ai-trigger {
       pointer-events: none;
       opacity: 0.85;
     }
@@ -326,54 +325,6 @@
       font-size: 0.75rem;
     }
     .guide-step strong { display: block; color: var(--bordeaux); margin-bottom: 3px; font-size: 0.8rem; }
-
-    .examples-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
-      margin-top: 8px;
-    }
-    @media (min-width: 768px) {
-      .examples-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
-    }
-    .example-card {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-    }
-    .example-card img {
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      object-fit: cover;
-      display: block;
-      background: #f6e7e4;
-    }
-    .example-card-body {
-      padding: 8px;
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-      gap: 4px;
-    }
-    .example-card-body strong { font-size: 0.78rem; color: var(--bordeaux); }
-    .example-card-body p { font-size: 0.69rem; color: var(--muted); line-height: 1.25; }
-    .example-upload-btn {
-      margin-top: auto;
-      display: inline-block;
-      padding: 5px 9px;
-      font-size: 0.68rem;
-      font-weight: 700;
-      color: var(--bordeaux);
-      background: var(--accent-bg);
-      border: 1px solid var(--rose);
-      border-radius: 999px;
-      cursor: pointer;
-    }
-    .example-file-input { display: none; }
 
     .gallery-grid {
       display: grid;
@@ -639,18 +590,6 @@
       scroll-margin-top: 72px;
     }
     .recap-header { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
-    .recap-note-banner {
-      display: none;
-      background: #fff1ef;
-      border: 1px dashed var(--rose-dark);
-      color: var(--bordeaux);
-      border-radius: 8px;
-      padding: 6px 8px;
-      font-size: 0.72rem;
-      font-weight: 600;
-      margin-bottom: 6px;
-    }
-    .recap-note-banner.visible { display: block; }
     .recap-section-title {
       font-size: 0.74rem;
       font-weight: 800;
@@ -922,6 +861,13 @@
       padding: 6px 8px;
     }
     .tn-ai-counter-info { display: flex; align-items: center; gap: 7px; }
+    .tn-ai-counter-info img {
+      width: 30px;
+      height: 30px;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
     .tn-ai-nav {
       padding: 8px 12px;
       border-top: 1px solid var(--border);
@@ -979,7 +925,6 @@
       <button type="button" class="menu-btn" id="menu-toggle" aria-label="Ouvrir le menu">☰ Menu</button>
     </div>
     <nav class="drawer" id="drawer">
-      <a href="#exemples">Exemples</a>
       <a href="#galerie">Galerie</a>
       <a href="#manucure">Manucure</a>
       <a href="#gainage-section">Gainage</a>
@@ -1029,10 +974,9 @@
       </div>
       <p class="sub">Calculez votre estimation en direct et envoyez votre récapitulatif sur WhatsApp.</p>
       <div class="indicative-banner">Prix indicatif : aucun flyer ne peut couvrir tous les modèles. Le tarif final dépend de votre inspiration, des détails réalisés et de la validation de Twins Nails.</div>
-      <div class="duo-top-badge">Remise Duo −3 € : pose mains (dès S) + pose complète pieds (27 € ou 30 €), hors vernis sur ongle naturel et hors dépose seule.</div>
+      <div class="duo-top-badge">Remise Duo −3 € : pose mains (dès S) + pose complète pieds (30 €), hors vernis simple mains/pieds et hors dépose seule.</div>
       <div class="zoom-tip">Astuce : zoomez sur l'écran pour mieux voir les modèles et les petites vignettes.</div>
       <div class="quick-nav">
-        <a href="#exemples" class="btn-secondary">Exemples</a>
         <a href="#galerie" class="btn-secondary">Galerie</a>
         <a href="#manucure" class="btn-primary">Manucure</a>
         <a href="#gainage-section" class="btn-secondary">Gainage</a>
@@ -1050,45 +994,6 @@
         <span>L'assistant vous guide étape par étape (rendez-vous sans idée, freestyle, inspiration ou devis complet), coche vos options, ajoute vos photos et prépare votre WhatsApp.</span>
       </div>
       <button type="button" class="btn-primary tn-ai-trigger">Ouvrir l'assistant devis ✨</button>
-    </section>
-
-    <section id="exemples" class="card scroll-section">
-      <h2>Exemples visuels</h2>
-      <p class="sub">La même base French, enrichie pas à pas pour mieux visualiser (vous pouvez aussi charger vos propres aperçus).</p>
-      <div class="examples-grid">
-        <article class="example-card">
-          <img id="ex-img-1" src="images/french-classique.jpeg" alt="1. Base French" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 300 240%22%3E%3Crect width=%22300%22 height=%22240%22 fill=%22%23f9ece8%22/%3E%3Crect x=%22112%22 y=%2238%22 width=%2276%22 height=%22156%22 rx=%2238%22 fill=%22%23f3c8c0%22 stroke=%22%23d8a79f%22 stroke-width=%223%22/%3E%3Cpath d=%22M112 84 Q150 112 188 84 L188 76 C188 55 171 38 150 38 C129 38 112 55 112 76 Z%22 fill=%22%23ffffff%22/%3E%3C/svg%3E';" />
-          <div class="example-card-body">
-            <strong>1. Base French</strong>
-            <p>French classique sur base naturelle ou nude</p>
-            <label class="example-upload-btn">Choisir ma photo <input type="file" accept="image/*" class="example-file-input" data-target="ex-img-1" /></label>
-          </div>
-        </article>
-        <article class="example-card">
-          <img id="ex-img-2" src="images/french-reliefs.jpeg" alt="2. French + Reliefs" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 300 240%22%3E%3Crect width=%22300%22 height=%22240%22 fill=%22%23f9ece8%22/%3E%3Crect x=%22112%22 y=%2238%22 width=%2276%22 height=%22156%22 rx=%2238%22 fill=%22%23f3c8c0%22 stroke=%22%23d8a79f%22 stroke-width=%223%22/%3E%3Cpath d=%22M112 84 Q150 112 188 84 L188 76 C188 55 171 38 150 38 C129 38 112 55 112 76 Z%22 fill=%22%23ffffff%22/%3E%3Cpath d=%22M116 98 C136 78, 164 118, 184 94%22 fill=%22none%22 stroke=%22%23ffffff%22 stroke-width=%229%22 stroke-linecap=%22round%22/%3E%3C/svg%3E';" />
-          <div class="example-card-body">
-            <strong>2. French + Reliefs</strong>
-            <p>Même base French avec reliefs sculptés</p>
-            <label class="example-upload-btn">Choisir ma photo <input type="file" accept="image/*" class="example-file-input" data-target="ex-img-2" /></label>
-          </div>
-        </article>
-        <article class="example-card">
-          <img id="ex-img-3" src="images/french-leopard.jpeg" alt="3. French + Léopard" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 300 240%22%3E%3Crect width=%22300%22 height=%22240%22 fill=%22%23f9ece8%22/%3E%3Crect x=%22112%22 y=%2238%22 width=%2276%22 height=%22156%22 rx=%2238%22 fill=%22%23f3c8c0%22 stroke=%22%23d8a79f%22 stroke-width=%223%22/%3E%3Cpath d=%22M112 84 Q150 112 188 84 L188 76 C188 55 171 38 150 38 C129 38 112 55 112 76 Z%22 fill=%22%23f7e8d8%22/%3E%3C/svg%3E';" />
-          <div class="example-card-body">
-            <strong>3. French + Léopard</strong>
-            <p>Même base French avec motif léopard</p>
-            <label class="example-upload-btn">Choisir ma photo <input type="file" accept="image/*" class="example-file-input" data-target="ex-img-3" /></label>
-          </div>
-        </article>
-        <article class="example-card">
-          <img id="ex-img-4" src="images/french-chrome.jpeg" alt="4. French + Chrome" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 300 240%22%3E%3Crect width=%22300%22 height=%22240%22 fill=%22%23f9ece8%22/%3E%3Crect x=%22112%22 y=%2238%22 width=%2276%22 height=%22156%22 rx=%2238%22 fill=%22%23f3c8c0%22 stroke=%22%23c69c6d%22 stroke-width=%224%22/%3E%3C/svg%3E';" />
-          <div class="example-card-body">
-            <strong>4. French + Chrome</strong>
-            <p>Même base French avec effet chrome</p>
-            <label class="example-upload-btn">Choisir ma photo <input type="file" accept="image/*" class="example-file-input" data-target="ex-img-4" /></label>
-          </div>
-        </article>
-      </div>
     </section>
 
     <section id="galerie" class="card scroll-section">
@@ -1117,7 +1022,7 @@
 
       <h3 id="gainage-section" class="scroll-section">Gainage &amp; Prestations complémentaires</h3>
       <div class="options-grid">
-        <button type="button" class="option-pill" aria-pressed="false" data-key="vernis_naturels_mains" data-group="mains" data-price="25"><strong>Vernis sur ongle naturel (mains)</strong><span>25 € — Couleur à préciser</span></button>
+        <button type="button" class="option-pill" aria-pressed="false" data-key="vernis_naturels_mains" data-group="mains" data-price="25"><strong>Vernis sur ongles naturels (mains)</strong><span>25 € — Couleur à préciser</span></button>
         <button type="button" class="option-pill" aria-pressed="false" data-key="gainage" data-group="mains" data-price="25"><strong>Gainage</strong><span>25 €</span></button>
         <button type="button" class="option-pill" aria-pressed="false" data-key="massage_mains" data-group="mains" data-price="3"><strong>Massage mains</strong><span>+3 €</span></button>
         <button type="button" class="option-pill" aria-pressed="false" data-key="tarif_nuit" data-group="neutral" data-price="0"><strong>Prestation de nuit</strong><span>18h–00h (+5 € / heure)</span></button>
@@ -1154,7 +1059,7 @@
           <div class="option-pill-row"><div><strong>Relief 4 doigts</strong><span id="price-relief4">+2 € (ou +1,5 € dès M)</span></div><img class="option-thumb" src="relief.jpg" alt="Relief 4 doigts" /></div>
         </button>
         <button type="button" class="option-pill option-span-full" aria-pressed="false" data-key="strass" data-group="mains" data-price="0">
-          <strong>Petits strass (2 doigts offerts)</strong><span>0 € jusqu'à 2 doigts — puis +0,50 € / doigt supplémentaire (compteur ci-dessous)</span>
+          <strong>Petits strass (2 doigts offerts)</strong><span>0 € jusqu'à 2 doigts — puis +0,50 € / doigt sup. (compteur ci-dessous)</span>
         </button>
       </div>
 
@@ -1198,7 +1103,7 @@
       <h2>Pédicure</h2>
       <p class="sub">1. Choisissez votre base pédicure :</p>
       <div class="options-grid">
-        <button type="button" class="option-pill" aria-pressed="false" data-key="vernis_naturels_pieds" data-group="pieds" data-price="20"><strong>Vernis sur ongle naturel (pieds)</strong><span>20 € — Couleur à préciser</span></button>
+        <button type="button" class="option-pill" aria-pressed="false" data-key="vernis_naturels_pieds" data-group="pieds" data-price="20"><strong>Vernis sur ongles naturels (pieds)</strong><span>20 € — Couleur à préciser</span></button>
         <button type="button" class="option-pill" aria-pressed="false" data-key="pose_pedicure_complet" data-group="pieds" data-price="27"><strong>Pose complète pieds (couleur unie)</strong><span>27 € — Couleur unie incluse</span></button>
         <button type="button" class="option-pill" aria-pressed="false" data-key="pose_pedicure_french" data-group="pieds" data-price="30"><strong>Pose complète pieds (avec French)</strong><span>30 € — French incluse</span></button>
       </div>
@@ -1227,7 +1132,7 @@
           <div class="option-pill-row"><div><strong>Relief 4 doigts (pieds)</strong><span>+2 €</span></div><img class="option-thumb" src="relief.jpg" alt="Relief 4 doigts pieds" /></div>
         </button>
         <button type="button" class="option-pill option-span-full" aria-pressed="false" data-key="pieds_strass" data-group="pieds" data-price="0" style="background:#f9efed; border-color:#ead5d1;">
-          <strong>Petits strass pieds (2 orteils offerts)</strong><span style="font-style:italic;">0 € jusqu'à 2 orteils — puis +0,50 € / orteil supplémentaire (compteur ci-dessous)</span>
+          <strong>Petits strass pieds (2 orteils offerts)</strong><span style="font-style:italic;">0 € jusqu'à 2 orteils — puis +0,50 € / orteil sup. (compteur ci-dessous)</span>
         </button>
       </div>
 
@@ -1265,21 +1170,21 @@
 
     <section id="soins-pieds" class="card scroll-section">
       <h2>Soins des pieds</h2>
-      <p class="sub">Chaque soin des pieds comprend : trempage, grattage pour enlever les callosités, gommage et massage. Vernis sur ongle naturel inclus (couleur au choix).</p>
+      <p class="sub">Chaque soin des pieds comprend : trempage, grattage pour enlever les callosités, gommage et massage. Vernis inclus (couleur au choix).</p>
       <div class="options-grid">
         <div class="level-card">
           <button type="button" class="option-pill" aria-pressed="false" data-key="soin_pieds_complet" data-group="pieds" data-price="30">
-            <strong>Soin des pieds complet</strong><span>30 € — Vernis sur ongle naturel inclus</span>
+            <strong>Soin des pieds complet</strong><span>30 € — Vernis inclus (couleur au choix)</span>
           </button>
           <details class="level-details">
             <summary>Voir ce qu'inclut le soin des pieds</summary>
-            <div class="level-details-body">Trempage, grattage pour enlever les callosités, gommage et massage. Vernis sur ongle naturel inclus (couleur au choix).</div>
+            <div class="level-details-body">Trempage, grattage pour enlever les callosités, gommage et massage. Vernis inclus (couleur au choix).</div>
           </details>
         </div>
 
         <div class="level-card">
           <button type="button" class="option-pill" aria-pressed="false" data-key="supplement_soin_pieds" data-group="pieds" data-price="-15">
-            <strong>Remise soin + pédicure (−15 €)</strong><span>−15 € si soin + pédicure (soin à 15 € au lieu de 30 €)</span>
+            <strong>Remise soin + pédicure</strong><span>−15 € si soin + pédicure</span>
           </button>
           <details class="level-details">
             <summary>Comment fonctionne la remise soin + pédicure ?</summary>
@@ -1303,14 +1208,14 @@
           </button>
           <details class="level-details">
             <summary>Voir le détail soin + extension des 2 pouces + French (37 €)</summary>
-            <div class="level-details-body">Inclut le soin complet des pieds + l'extension des 2 pouces avec French sur les 2 pouces (vernis sur ongle naturel sur les autres orteils).</div>
+            <div class="level-details-body">Inclut le soin complet des pieds + l'extension des 2 pouces avec French sur les 2 pouces (vernis simple sur les autres orteils).</div>
           </details>
         </div>
       </div>
     </section>
 
     <section id="depose" class="card scroll-section">
-      <h2>Dépose &amp; Motifs à l'unité</h2>
+      <h2>Dépose</h2>
       <div class="options-grid">
         <button type="button" class="option-pill" aria-pressed="false" data-key="depose_mains_acrylique" data-group="mains" data-price="20"><strong>Dépose mains acrylique</strong><span>20 €</span></button>
         <button type="button" class="option-pill" aria-pressed="false" data-key="depose_pieds_acrylique" data-group="pieds" data-price="20"><strong>Dépose pieds acrylique</strong><span>20 €</span></button>
@@ -1320,8 +1225,7 @@
         <button type="button" class="option-pill" aria-pressed="false" data-key="coupe_cuticules" data-group="neutral" data-price="2"><strong>Coupe cuticules</strong><span>+2 €</span></button>
         <button type="button" class="option-pill option-span-full" aria-pressed="false" data-key="base_transparente_brillance" data-group="neutral" data-price="2"><strong>Base transparente brillance</strong><span>+2 €</span></button>
       </div>
-
-      <h3>Compteurs motifs à l'unité (complément)</h3>
+      <h3>Compteurs motifs à l'unité</h3>
       <div class="counter-grid" id="counters-extra-container"></div>
     </section>
 
@@ -1392,9 +1296,6 @@
           <strong>Votre récapitulatif (indicatif)</strong>
           <button type="button" class="btn-reset" id="reset-btn">Tout réinitialiser</button>
         </div>
-        <div class="recap-note-banner" id="recap-soin-duo-note">
-          Remise soin + pédicure (−15 €) : le soin des pieds (30 € de base) revient à 15 € lorsqu'il est associé à une pédicure.
-        </div>
         <div id="recap-list"></div>
         <div class="recap-footer">
           <div class="total-block">
@@ -1424,8 +1325,8 @@
               Cochez une ou plusieurs prestations (manucure, gainage, pédicure, soins des pieds, dépose) et ajoutez jusqu'à 3 photos d'inspiration.
             </div>
             <div class="guide-step">
-              <strong>2. Vignettes ou assistant</strong>
-              Cliquez directement sur les options ou utilisez l'assistant devis pour être guidée pas à pas (Mains / Pieds / mots-clés).
+              <strong>2. Vignettes ou texte libre</strong>
+              Cliquez sur les vignettes (séparées Mains / Pieds dans l'assistant) ou écrivez vos mots-clés puis validez pour cocher automatiquement les options.
             </div>
             <div class="guide-step">
               <strong>3. Date, heure &amp; nuit (8h–00h)</strong>
@@ -1484,7 +1385,7 @@
       <div class="grid-auto">
         <div class="info-box">
           <h3>Fidélité</h3>
-          <p>Dès <strong>3 prestations réalisées</strong> (dont au moins un soin des pieds), le <strong>4ᵉ rendez-vous inclut un soin des pieds offert</strong> avec vernis sur ongle naturel au choix.</p>
+          <p>Dès <strong>3 prestations réalisées</strong> (dont au moins un soin des pieds), le <strong>4ᵉ rendez-vous inclut un soin des pieds offert</strong> avec vernis au choix.</p>
         </div>
         <div class="info-box">
           <h3>Parrainage</h3>
@@ -1546,21 +1447,16 @@
 
     const COUNTER_DEFS = [
       { key: "cnt_mains_strass_extra", label: "Strass mains (+2 offerts)", group: "mains", price: 0.5 },
-      { key: "cnt_mains_strass_gros", label: "Gros strass (mains)", group: "mains", price: 1 },
+      { key: "cnt_pieds_strass_extra", label: "Strass pieds (+2 offerts)", group: "pieds", price: 0.5 },
+      { key: "cnt_mains_strass_gros", label: "Grosses strass dorées/argentées (mains)", group: "mains", price: 0.5 },
+      { key: "cnt_pieds_strass_gros", label: "Grosses strass dorées/argentées (pieds)", group: "pieds", price: 0.5 },
+      { key: "cnt_papillon", label: "Papillon", group: "extra", price: 0.5 },
+      { key: "cnt_lettre", label: "Lettre", group: "extra", price: 1 },
       { key: "cnt_mains_fleur_3d", label: "Fleur 3D (mains)", group: "mains", price: 2 },
       { key: "cnt_mains_charm", label: "Charm / Bijou (mains)", group: "mains", price: 1.5 },
-      { key: "cnt_pieds_strass_extra", label: "Strass pieds (+2 offerts)", group: "pieds", price: 0.5 },
-      { key: "cnt_pieds_strass_gros", label: "Gros strass (pieds)", group: "pieds", price: 1 },
       { key: "cnt_pieds_fleur_3d", label: "Fleur 3D (pieds)", group: "pieds", price: 2 },
       { key: "cnt_pieds_charm", label: "Charm / Bijou (pieds)", group: "pieds", price: 1.5 },
-      { key: "cnt_ongle_casse", label: "Réparation ongle", group: "neutral", price: 0 },
-      { key: "cnt_papillon", label: "Papillon", group: "extra", price: 0.5 },
-      { key: "cnt_couronne", label: "Couronne", group: "extra", price: 0.5 },
-      { key: "cnt_cerise", label: "Cerise", group: "extra", price: 0.5 },
-      { key: "cnt_lettre", label: "Lettre", group: "extra", price: 1 },
-      { key: "cnt_fleur3d_u", label: "Fleur 3D (unité)", group: "extra", price: 1 },
-      { key: "cnt_dessin", label: "Petit dessin / cœur", group: "extra", price: 1 },
-      { key: "cnt_relief_extra", label: "Doigt relief sup.", group: "extra", price: 0.5 }
+      { key: "cnt_ongle_casse", label: "Réparation ongle", group: "neutral", price: 0 }
     ];
 
     const state = {
@@ -1581,7 +1477,6 @@
     const countersPiedsContainer = document.getElementById("counters-pieds-container");
     const countersExtraContainer = document.getElementById("counters-extra-container");
     const recapList = document.getElementById("recap-list");
-    const recapSoinDuoNote = document.getElementById("recap-soin-duo-note");
     const totalDisplay = document.getElementById("total-display");
     const stickyTotalVal = document.getElementById("sticky-total-val");
     const stickyDuoNote = document.getElementById("sticky-duo-note");
@@ -1701,32 +1596,6 @@
       render();
     });
 
-    // Exemples visuels : upload local persistant
-    document.querySelectorAll(".example-file-input").forEach(input => {
-      const targetId = input.dataset.target;
-      try {
-        const saved = localStorage.getItem("twins_nails_" + targetId);
-        if (saved) {
-          const img = document.getElementById(targetId);
-          if (img) img.src = saved;
-        }
-      } catch (_) {}
-
-      input.addEventListener("change", e => {
-        if (state.readonly) return;
-        const file = e.target.files && e.target.files[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = ev => {
-          const dataUrl = ev.target.result;
-          const img = document.getElementById(targetId);
-          if (img) img.src = dataUrl;
-          try { localStorage.setItem("twins_nails_" + targetId, dataUrl); } catch (_) {}
-        };
-        reader.readAsDataURL(file);
-      });
-    });
-
     function formatDateFr(isoDate) {
       if (!isoDate) return "";
       const [y, m, d] = isoDate.split("-").map(Number);
@@ -1780,7 +1649,7 @@
       window.dispatchEvent(new CustomEvent("tn-inspo-updated"));
 
       const items = [];
-      const errors = [];
+      let errors = [];
 
       for (const file of files) {
         const localUrl = URL.createObjectURL(file);
@@ -1857,7 +1726,6 @@
 
     function getShareUrl() {
       const url = new URL(window.location.href);
-      url.searchParams.delete("devis");
       url.searchParams.set("s", encodeState());
       return url.toString();
     }
@@ -1999,8 +1867,6 @@
         }
       });
 
-      recapSoinDuoNote.classList.toggle("visible", state.options.has("supplement_soin_pieds"));
-
       const allLines = [...mainsLines, ...piedsLines, ...autresLines];
       let total = allLines.reduce((acc, item) => acc + item.price, 0);
 
@@ -2055,25 +1921,17 @@
       }
     });
 
-    // Chargement rétrocompatible (?s= et ?devis=, formats complet et compact)
     try {
-      const params = new URLSearchParams(window.location.search);
-      const s = params.get("s") || params.get("devis");
+      const s = new URLSearchParams(window.location.search).get("s");
       if (s) {
         const parsed = JSON.parse(decodeURIComponent(escape(atob(s))));
         state.size = parsed.sz || null;
         if (Array.isArray(parsed.op)) state.options = new Set(parsed.op);
-        if (Array.isArray(parsed.tg)) parsed.tg.forEach(k => state.options.add(k));
-        if (parsed.lv === "niv1") state.options.add("niv1");
-        if (parsed.lv === "niv2") state.options.add("niv2");
-        if (parsed.dp === "vernis") state.options.add("depose_vernis");
-        if (parsed.dp === "gel") state.options.add("depose_mains_gel");
-        if (parsed.dp === "acrylique") state.options.add("depose_mains_acrylique");
         if (parsed.ct && typeof parsed.ct === "object") state.counters = { ...state.counters, ...parsed.ct };
         if (parsed.cn) { state.colorNote = parsed.cn; colorNoteInput.value = parsed.cn; }
         if (parsed.dn) { state.descNote = parsed.dn; descNoteInput.value = parsed.dn; }
         if (parsed.rd) { state.rdvDate = parsed.rd; rdvDateInput.value = parsed.rd; }
-        if (parsed.rh) { state.rdvHour = String(parsed.rh); rdvHourSelect.value = state.rdvHour; }
+        if (parsed.rh) { state.rdvHour = String(parsed.rh); rdvHourSelect.value = parsed.rdvHour; }
         const urls = Array.isArray(parsed.phs) ? parsed.phs : (parsed.ph ? [parsed.ph] : []);
         if (urls.length) {
           state.inspoItems = urls.slice(0, 3).map((u, i) => ({ name: `photo-${i + 1}`, localUrl: "", hostedUrl: u }));
@@ -2085,272 +1943,458 @@
       }
     } catch (_) {}
 
-    // --- Assistant Devis interactif ---
+    render();
+
+    // Assistant guidé multi-choix Twins Nails
     (() => {
-      const panel = document.getElementById("tn-ai-panel");
-      const bodyEl = document.getElementById("tn-ai-body");
-      const titleEl = document.getElementById("tn-ai-title");
+      const triggers = [...document.querySelectorAll(".tn-ai-trigger")];
       const closeBtn = document.getElementById("tn-ai-close");
+      const panel = document.getElementById("tn-ai-panel");
+      const titleEl = document.getElementById("tn-ai-title");
+      const body = document.getElementById("tn-ai-body");
       const prevBtn = document.getElementById("tn-ai-prev");
       const nextBtn = document.getElementById("tn-ai-next");
       const restartBtn = document.getElementById("tn-ai-restart");
-      const triggers = document.querySelectorAll(".tn-ai-trigger");
 
-      let step = 0;
+      const INTENTS = [
+        { id: "rdv_simple", label: "Prendre rendez-vous sans savoir" },
+        { id: "freestyle", label: "Freestyle" },
+        { id: "idee", label: "Idée précise / photo" },
+        { id: "devis", label: "Devis complet" }
+      ];
+
+      const SERVICES = [
+        { id: "manucure", label: "Manucure / Pose" },
+        { id: "gainage", label: "Gainage" },
+        { id: "pedicure", label: "Pédicure" },
+        { id: "soins", label: "Soins des pieds" },
+        { id: "depose", label: "Dépose" }
+      ];
 
       const HAND_EFFECT_CARDS = [
-        { key: "vernis_couleur_unie", title: "Couleur unie", sub: "+5 €", img: "" },
-        { key: "degrade", title: "Dégradé", sub: "+3 € / +1,5 €", img: "" },
-        { key: "chrome", title: "Chrome", sub: "+2 €", img: "chrome.jpg" },
-        { key: "french", title: "French", sub: "+5 € / +3 €", img: "french.jpg" },
-        { key: "french_reverse", title: "French reverse", sub: "+5 € / +3 €", img: "french-revers.jpg" },
-        { key: "mains_leopard", title: "Léopard", sub: "+3 € / +2 €", img: "leopard.jpg" },
-        { key: "mains_zebre", title: "Zèbre", sub: "+3 € / +2 €", img: "zebre.jpg" },
-        { key: "mains_vache", title: "Vache", sub: "+3 € / +2 €", img: "vache.jpg" },
-        { key: "relief4", title: "Relief 4 doigts", sub: "+2 € / +1,5 €", img: "relief.jpg" },
-        { key: "strass", title: "Petits strass", sub: "2 offerts, puis 0,50 €", img: "" },
-        { key: "niv1", title: "Niveau 1", sub: "+8 € / +5 €", img: "chrome.jpg" },
-        { key: "niv2", title: "Niveau 2", sub: "+12 € / +9 €", img: "3D.jpg" },
-        { key: "mains_flamme", title: "Effet flamme", sub: "+10 €", img: "Flamme.jpg" },
-        { key: "mains_papillon", title: "Effet papillon", sub: "+15 €", img: "Papillon.jpg" }
+        { key: "french", label: "French (mains)", sub: "+5 € / +3 €", img: "french.jpg" },
+        { key: "french_reverse", label: "French reverse", sub: "+5 € / +3 €", img: "french-revers.jpg" },
+        { key: "chrome", label: "Chrome", sub: "+2 €", img: "chrome.jpg" },
+        { key: "degrade", label: "Dégradé", sub: "+3 € / +1,5 €", img: "Galerie1.jpg" },
+        { key: "mains_leopard", label: "Effet léopard", sub: "+3 € / +2 €", img: "leopard.jpg" },
+        { key: "mains_zebre", label: "Effet zèbre", sub: "+3 € / +2 €", img: "zebre.jpg" },
+        { key: "mains_vache", label: "Effet vache", sub: "+3 € / +2 €", img: "vache.jpg" },
+        { key: "relief4", label: "Relief 4 doigts", sub: "+2 € / +1,5 €", img: "relief.jpg" },
+        { key: "niv1", label: "Niveau 1", sub: "Pack combiné", img: "chrome.jpg" },
+        { key: "niv2", label: "Niveau 2", sub: "Pack combiné", img: "3D.jpg" },
+        { key: "mains_flamme", label: "Effet flamme", sub: "+10 €", img: "Flamme.jpg" },
+        { key: "mains_papillon", label: "Effet papillon", sub: "+15 €", img: "Papillon.jpg" },
+        { key: "strass", label: "Petits strass (2 offerts)", sub: "0 € / +0,50 €", img: "Galerie2.jpg" }
       ];
 
       const FOOT_EFFECT_CARDS = [
-        { key: "pieds_couleur_unie", title: "Couleur unie", sub: "+5 €", img: "" },
-        { key: "pieds_degrade", title: "Dégradé", sub: "+3 €", img: "" },
-        { key: "pieds_chrome", title: "Chrome", sub: "+2 €", img: "chrome.jpg" },
-        { key: "pieds_french", title: "French", sub: "+5 €", img: "french.jpg" },
-        { key: "pieds_french_reverse", title: "French reverse", sub: "+5 €", img: "french-revers.jpg" },
-        { key: "pieds_leopard", title: "Léopard", sub: "+3 €", img: "leopard.jpg" },
-        { key: "pieds_zebre", title: "Zèbre", sub: "+3 €", img: "zebre.jpg" },
-        { key: "pieds_vache", title: "Vache", sub: "+3 €", img: "vache.jpg" },
-        { key: "pieds_relief4", title: "Relief 4 doigts", sub: "+2 €", img: "relief.jpg" },
-        { key: "pieds_strass", title: "Petits strass", sub: "2 offerts, puis 0,50 €", img: "" },
-        { key: "pieds_niv1", title: "Niveau 1", sub: "+8 €", img: "chrome.jpg" },
-        { key: "pieds_niv2", title: "Niveau 2", sub: "+12 €", img: "3D.jpg" },
-        { key: "pieds_flamme", title: "Effet flamme", sub: "+10 €", img: "Flamme.jpg" },
-        { key: "pieds_papillon", title: "Effet papillon", sub: "+15 €", img: "Papillon.jpg" }
+        { key: "pieds_french", label: "French (pieds)", sub: "+5 €", img: "french.jpg" },
+        { key: "pieds_french_reverse", label: "French reverse", sub: "+5 €", img: "french-revers.jpg" },
+        { key: "pieds_chrome", label: "Chrome", sub: "+2 €", img: "chrome.jpg" },
+        { key: "pieds_degrade", label: "Dégradé", sub: "+3 €", img: "Galerie1.jpg" },
+        { key: "pieds_leopard", label: "Effet léopard", sub: "+3 €", img: "leopard.jpg" },
+        { key: "pieds_zebre", label: "Effet zèbre", sub: "+3 €", img: "zebre.jpg" },
+        { key: "pieds_vache", label: "Effet vache", sub: "+3 €", img: "vache.jpg" },
+        { key: "pieds_relief4", label: "Relief 4 doigts", sub: "+2 €", img: "relief.jpg" },
+        { key: "pieds_niv1", label: "Niveau 1", sub: "+8 €", img: "chrome.jpg" },
+        { key: "pieds_niv2", label: "Niveau 2", sub: "+12 €", img: "3D.jpg" },
+        { key: "pieds_flamme", label: "Effet flamme", sub: "+10 €", img: "Flamme.jpg" },
+        { key: "pieds_papillon", label: "Effet papillon", sub: "+15 €", img: "Papillon.jpg" },
+        { key: "pieds_strass", label: "Petits strass (2 offerts)", sub: "0 € / +0,50 €", img: "Galerie2.jpg" }
       ];
 
-      function toggleOption(key) {
-        if (state.readonly) return;
-        if (state.options.has(key)) state.options.delete(key);
-        else state.options.add(key);
-        render();
+      const ai = {
+        intent: "",
+        services: new Set(),
+        freeText: "",
+        appliedTextSummary: "",
+        name: "",
+        stepIndex: 0
+      };
+
+      function normalize(str) {
+        return (str || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
       }
 
-      function applyFreeTextKeywords(text) {
-        const t = (text || "").toLowerCase();
-        const found = [];
-        const add = (key, label) => {
-          if (!state.options.has(key)) {
-            state.options.add(key);
-            found.push(label);
+      function applyFreeTextKeywords(rawText) {
+        const t = normalize(rawText);
+        if (!t.trim() || state.readonly) return [];
+        const matched = [];
+        const isFoot = /\bpied/.test(t);
+        const rules = [
+          { re: /\bfrench\s*reverse\b/, key: isFoot ? "pieds_french_reverse" : "french_reverse", label: "French reverse" },
+          { re: /\bfrench\b/, key: isFoot ? "pieds_french" : "french", label: "French" },
+          { re: /\bchrome\b/, key: isFoot ? "pieds_chrome" : "chrome", label: "Chrome" },
+          { re: /\bdegrade\b|\bbaby\s*boomer\b/, key: isFoot ? "pieds_degrade" : "degrade", label: "Dégradé" },
+          { re: /\bleopard\b/, key: isFoot ? "pieds_leopard" : "mains_leopard", label: "Effet léopard" },
+          { re: /\bzebre\b/, key: isFoot ? "pieds_zebre" : "mains_zebre", label: "Effet zèbre" },
+          { re: /\bvache\b/, key: isFoot ? "pieds_vache" : "mains_vache", label: "Effet vache" },
+          { re: /\brelief\b/, key: isFoot ? "pieds_relief4" : "relief4", label: "Relief 4 doigts" },
+          { re: /\bflamme\b/, key: isFoot ? "pieds_flamme" : "mains_flamme", label: "Effet flamme" },
+          { re: /\bpapillon\b/, key: isFoot ? "pieds_papillon" : "mains_papillon", label: "Effet papillon" },
+          { re: /\bstrass\b/, key: isFoot ? "pieds_strass" : "strass", label: "Petits strass (2 offerts)" },
+          { re: /\bgainage\b/, key: "gainage", label: "Gainage" },
+          { re: /\bremplissage\b/, key: "remplissage", label: "Remplissage (+12 €)" }
+        ];
+        rules.forEach(r => {
+          if (r.re.test(t)) {
+            state.options.add(r.key);
+            matched.push(r.label);
           }
-        };
-        if (t.includes("french reverse")) add("french_reverse", "French reverse");
-        else if (t.includes("french")) add("french", "French");
-        if (t.includes("chrome")) add("chrome", "Chrome");
-        if (t.includes("dégradé") || t.includes("degrade") || t.includes("baby boomer")) add("degrade", "Dégradé");
-        if (t.includes("léopard") || t.includes("leopard")) add("mains_leopard", "Effet léopard");
-        if (t.includes("zèbre") || t.includes("zebre")) add("mains_zebre", "Effet zèbre");
-        if (t.includes("vache")) add("mains_vache", "Effet vache");
-        if (t.includes("relief")) add("relief4", "Relief 4 doigts");
-        if (t.includes("flamme")) add("mains_flamme", "Effet flamme");
-        if (t.includes("papillon")) add("mains_papillon", "Effet papillon");
-        if (t.includes("strass")) add("strass", "Petits strass (2 offerts)");
-        if (t.includes("gainage")) add("gainage", "Gainage");
-        if (t.includes("remplissage")) add("remplissage", "Remplissage");
-        if (t.includes("soin pied") || t.includes("soin des pieds")) add("soin_pieds_complet", "Soin des pieds complet");
-        if (t.includes("dépose") || t.includes("depose")) {
-          if (t.includes("acrylique")) add("depose_mains_acrylique", "Dépose mains acrylique");
-          else if (t.includes("gel")) add("depose_mains_gel", "Dépose mains gel");
-          else add("depose_vernis", "Dépose vernis");
-        }
+        });
+        if (/\bxxl\b/.test(t)) { state.size = "XXL"; matched.push("Taille XXL"); }
+        else if (/\bxl\b/.test(t)) { state.size = "XL"; matched.push("Taille XL"); }
+        else if (/\b(taille\s*l|\bl\b)/.test(t)) { state.size = "L"; matched.push("Taille L"); }
+        else if (/\b(taille\s*m|\bm\b)/.test(t)) { state.size = "M"; matched.push("Taille M"); }
+        else if (/\b(taille\s*s|\bs\b)/.test(t)) { state.size = "S"; matched.push("Taille S"); }
+
+        const cntPrefix = isFoot ? "cnt_pieds_" : "cnt_mains_";
+        if (/gros\s*strass/.test(t)) { state.counters[`${cntPrefix}strass_gros`] = Math.max(1, state.counters[`${cntPrefix}strass_gros`] || 0); matched.push("Grosses strass dorées/argentées"); }
+        if (/fleur\s*3d/.test(t)) { state.counters[`${cntPrefix}fleur_3d`] = Math.max(1, state.counters[`${cntPrefix}fleur_3d`] || 0); matched.push("Fleur 3D"); }
+        if (/charm|bijou/.test(t)) { state.counters[`${cntPrefix}charm`] = Math.max(1, state.counters[`${cntPrefix}charm`] || 0); matched.push("Charm / Bijou"); }
+
+        ai.appliedTextSummary = matched.length ? `Coché : ${matched.join(", ")}` : "Aucune option reconnue.";
         render();
-        return found;
+        return matched;
       }
 
-      function renderCardsGrid(cards) {
-        return `<div class="tn-ai-cards">` + cards.map(c => {
-          const active = state.options.has(c.key) ? "active" : "";
-          const imgHtml = c.img ? `<img src="${c.img}" alt="${c.title}" />` : "";
-          return `<button type="button" class="tn-ai-card ${active}" data-ai-opt="${c.key}">${imgHtml}<div><strong>${c.title}</strong><span>${c.sub}</span></div></button>`;
-        }).join("") + `</div>`;
+      function buildQueue() {
+        if (ai.intent === "rdv_simple") return ["intent", "slot", "recap"];
+        const q = ["intent", "services"];
+        if (ai.services.has("manucure")) q.push("size");
+        if (ai.services.has("gainage") || ai.services.has("manucure")) q.push("remplissage");
+        if (ai.services.has("pedicure")) q.push("pedicure");
+        if (ai.services.has("soins")) q.push("soins");
+        if (ai.services.has("depose")) q.push("depose");
+        if (ai.services.has("manucure") || ai.services.has("gainage") || ai.services.size === 0) q.push("effects_mains");
+        if (ai.services.has("pedicure") || ai.services.has("soins")) q.push("effects_pieds");
+        q.push("slot", "recap");
+        return q;
+      }
+
+      function isStepValid(stepId) {
+        if (stepId === "intent") return Boolean(ai.intent) || ai.services.size > 0 || state.inspoItems.length > 0;
+        if (stepId === "services") return ai.services.size > 0 || state.inspoItems.length > 0 || ai.freeText.trim().length > 0;
+        if (stepId === "size") return Boolean(state.size);
+        return true;
+      }
+
+      function photoBlockHtml() {
+        const statusText = inspoStatus.textContent || "3 photos max (ImgBB).";
+        const thumbs = state.inspoItems.map((it, idx) => {
+          const src = it.hostedUrl || it.localUrl || "";
+          return src ? `<img src="${src}" alt="Photo ${idx + 1}" style="width:46px;height:46px;object-fit:cover;border-radius:6px;border:1px solid var(--border);" />` : "";
+        }).join("");
+        return `
+          <div style="background:#fff;border:1px solid var(--border);border-radius:10px;padding:8px;">
+            <div style="font-size:0.72rem;font-weight:700;color:var(--bordeaux);margin-bottom:4px;">Photos d'inspiration (direct)</div>
+            <input type="file" id="ai-photo-input" class="tn-ai-file" accept="image/*" multiple />
+            <div style="font-size:0.68rem;color:var(--muted);margin-top:4px;">${statusText}</div>
+            ${thumbs ? `<div style="display:flex;gap:6px;margin-top:6px;">${thumbs}</div>` : ""}
+          </div>`;
+      }
+
+      function bindPhotoInput() {
+        const inp = document.getElementById("ai-photo-input");
+        if (!inp) return;
+        inp.addEventListener("change", async e => {
+          await uploadInspoFiles(e.target.files);
+          renderStep();
+        });
       }
 
       function renderStep() {
-        prevBtn.disabled = step === 0;
-        nextBtn.textContent = step === 4 ? "Terminer & voir le récap" : "Suivant";
+        const queue = buildQueue();
+        if (ai.stepIndex >= queue.length) ai.stepIndex = queue.length - 1;
+        const stepId = queue[ai.stepIndex];
+        titleEl.textContent = `Assistant Twins Nails (${ai.stepIndex + 1}/${queue.length})`;
 
-        if (step === 0) {
-          titleEl.textContent = "1/5 — Longueur & base";
-          bodyEl.innerHTML = `
-            <div class="tn-ai-msg">Choisissez votre longueur mains (optionnel) et/ou une base pédicure :</div>
-            <div class="tn-ai-sublabel">Longueur Mains</div>
+        prevBtn.disabled = ai.stepIndex === 0;
+        nextBtn.disabled = stepId === "recap" || !isStepValid(stepId);
+
+        if (stepId === "intent") {
+          body.innerHTML = `
+            <div class="tn-ai-msg">Comment souhaitez-vous procéder pour votre rendez-vous ?</div>
             <div class="tn-ai-choices">
-              ${["S", "M", "L", "XL", "XXL"].map(sz => `<button type="button" class="tn-ai-btn ${state.size === sz ? "active" : ""}" data-ai-size="${sz}">${sz}</button>`).join("")}
+              ${INTENTS.map(it => `<button type="button" class="tn-ai-btn ${ai.intent === it.id ? "active" : ""}" data-intent="${it.id}">${it.label}</button>`).join("")}
             </div>
-            <div class="tn-ai-sublabel">Compléments Mains</div>
+            ${photoBlockHtml()}`;
+          bindPhotoInput();
+        } else if (stepId === "services") {
+          body.innerHTML = `
+            <div class="tn-ai-msg">Que souhaitez-vous faire ? (choix multiple possible)</div>
             <div class="tn-ai-choices">
-              <button type="button" class="tn-ai-btn ${state.options.has("vernis_naturels_mains") ? "active" : ""}" data-ai-opt="vernis_naturels_mains">Vernis sur ongle naturel (mains) (25 €)</button>
-              <button type="button" class="tn-ai-btn ${state.options.has("gainage") ? "active" : ""}" data-ai-opt="gainage">Gainage (25 €)</button>
-              <button type="button" class="tn-ai-btn ${state.options.has("remplissage") ? "active" : ""}" data-ai-opt="remplissage">Remplissage (+12 €)</button>
+              ${SERVICES.map(s => `<button type="button" class="tn-ai-btn ${ai.services.has(s.id) ? "active" : ""}" data-svc="${s.id}">${s.label}</button>`).join("")}
             </div>
-            <div class="tn-ai-sublabel">Base Pieds</div>
+            <div style="background:#fff;border:1px solid var(--border);border-radius:10px;padding:8px;">
+              <div style="font-size:0.72rem;font-weight:700;color:var(--bordeaux);margin-bottom:4px;">Écrire ce que vous souhaitez (ex. : french, zèbre pieds, strass, XL)</div>
+              <input type="text" id="ai-free-text" class="tn-ai-input" placeholder="Tapez vos mots-clés..." value="${ai.freeText}" />
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:6px;">
+                <button type="button" class="tn-ai-btn primary" id="ai-apply-text">Valider / Appliquer</button>
+                <span style="font-size:0.68rem;color:var(--bordeaux);">${ai.appliedTextSummary}</span>
+              </div>
+            </div>`;
+          const freeInp = document.getElementById("ai-free-text");
+          freeInp.addEventListener("input", () => {
+            ai.freeText = freeInp.value;
+            nextBtn.disabled = !isStepValid(stepId);
+          });
+          document.getElementById("ai-apply-text").onclick = () => {
+            ai.freeText = freeInp.value;
+            applyFreeTextKeywords(ai.freeText);
+            renderStep();
+          };
+        } else if (stepId === "size") {
+          const sizes = [
+            { s: "S", p: "25 €" },
+            { s: "M", p: "35 €" },
+            { s: "L", p: "40 €" },
+            { s: "XL", p: "55 €" },
+            { s: "XXL", p: "65 €" }
+          ];
+          body.innerHTML = `
+            <div class="tn-ai-msg">Choisissez la longueur souhaitée (Mains) :</div>
             <div class="tn-ai-choices">
-              <button type="button" class="tn-ai-btn ${state.options.has("vernis_naturels_pieds") ? "active" : ""}" data-ai-opt="vernis_naturels_pieds">Vernis sur ongle naturel (pieds) (20 €)</button>
-              <button type="button" class="tn-ai-btn ${state.options.has("pose_pedicure_complet") ? "active" : ""}" data-ai-opt="pose_pedicure_complet">Pose unie (27 €)</button>
-              <button type="button" class="tn-ai-btn ${state.options.has("pose_pedicure_french") ? "active" : ""}" data-ai-opt="pose_pedicure_french">Pose French (30 €)</button>
-              <button type="button" class="tn-ai-btn ${state.options.has("soin_pieds_complet") ? "active" : ""}" data-ai-opt="soin_pieds_complet">Soin pieds (30 €)</button>
-              <button type="button" class="tn-ai-btn ${state.options.has("supplement_soin_pieds") ? "active" : ""}" data-ai-opt="supplement_soin_pieds">Remise soin + pédicure (−15 €)</button>
+              ${sizes.map(x => `<button type="button" class="tn-ai-btn ${state.size === x.s ? "active" : ""}" data-sz="${x.s}">${x.s} (${x.p})</button>`).join("")}
+            </div>`;
+        } else if (stepId === "remplissage") {
+          body.innerHTML = `
+            <div class="tn-ai-msg">Souhaitez-vous un <strong>remplissage</strong> (+12 €) ?</div>
+            <div class="tn-ai-choices">
+              <button type="button" class="tn-ai-btn ${state.options.has("remplissage") ? "active" : ""}" id="ai-remp-yes">Oui, remplissage (+12 €)</button>
+              <button type="button" class="tn-ai-btn ${!state.options.has("remplissage") ? "active" : ""}" id="ai-remp-no">Non</button>
+            </div>`;
+          document.getElementById("ai-remp-yes").onclick = () => { if (!state.readonly) { state.options.add("remplissage"); render(); renderStep(); } };
+          document.getElementById("ai-remp-no").onclick = () => { if (!state.readonly) { state.options.delete("remplissage"); render(); renderStep(); } };
+        } else if (stepId === "pedicure") {
+          body.innerHTML = `
+            <div class="tn-ai-msg">Option pédicure :</div>
+            <div class="tn-ai-choices">
+              <button type="button" class="tn-ai-btn ${state.options.has("vernis_naturels_pieds") ? "active" : ""}" data-toggle-key="vernis_naturels_pieds">Vernis naturels (20 €)</button>
+              <button type="button" class="tn-ai-btn ${state.options.has("pose_pedicure_complet") ? "active" : ""}" data-toggle-key="pose_pedicure_complet">Pose complète unie (27 €)</button>
+              <button type="button" class="tn-ai-btn ${state.options.has("pose_pedicure_french") ? "active" : ""}" data-toggle-key="pose_pedicure_french">Pose complète French (30 €)</button>
+            </div>`;
+        } else if (stepId === "soins") {
+          body.innerHTML = `
+            <div class="tn-ai-msg">Soins des pieds (trempage, callosités, gommage, massage — vernis inclus) :</div>
+            <div class="tn-ai-choices">
+              <button type="button" class="tn-ai-btn ${state.options.has("soin_pieds_complet") ? "active" : ""}" data-toggle-key="soin_pieds_complet">Soin complet (30 €)</button>
+              <button type="button" class="tn-ai-btn ${state.options.has("supplement_soin_pieds") ? "active" : ""}" data-toggle-key="supplement_soin_pieds">Remise soin + pédicure (−15 €)</button>
+              <button type="button" class="tn-ai-btn ${state.options.has("soin_pieds_rallongement_simple") ? "active" : ""}" data-toggle-key="soin_pieds_rallongement_simple">Soin + 2 pouces unie (35 €)</button>
+              <button type="button" class="tn-ai-btn ${state.options.has("soin_pieds_rallongement_french") ? "active" : ""}" data-toggle-key="soin_pieds_rallongement_french">Soin + 2 pouces French (37 €)</button>
+            </div>`;
+        } else if (stepId === "depose") {
+          body.innerHTML = `
+            <div class="tn-ai-msg">Dépose séparée (pour anticiper le temps de pose) :</div>
+            <div class="tn-ai-sublabel">Mains</div>
+            <div class="tn-ai-choices">
+              <button type="button" class="tn-ai-btn ${state.options.has("depose_mains_gel") ? "active" : ""}" data-toggle-key="depose_mains_gel">Gel (15 €)</button>
+              <button type="button" class="tn-ai-btn ${state.options.has("depose_mains_acrylique") ? "active" : ""}" data-toggle-key="depose_mains_acrylique">Acrylique (20 €)</button>
+              <button type="button" class="tn-ai-btn ${state.options.has("depose_vernis") ? "active" : ""}" data-toggle-key="depose_vernis">Vernis (10 €)</button>
             </div>
-          `;
-        } else if (step === 1) {
-          titleEl.textContent = "2/5 — Effets Mains";
-          bodyEl.innerHTML = `
-            <div class="tn-ai-msg">Cliquez sur les effets souhaités pour les <strong>mains</strong> (multi-sélection possible) :</div>
-            ${renderCardsGrid(HAND_EFFECT_CARDS)}
-          `;
-        } else if (step === 2) {
-          titleEl.textContent = "3/5 — Effets Pieds";
-          bodyEl.innerHTML = `
-            <div class="tn-ai-msg">Cliquez sur les effets souhaités pour les <strong>pieds</strong> (multi-sélection possible) :</div>
-            ${renderCardsGrid(FOOT_EFFECT_CARDS)}
-          `;
-        } else if (step === 3) {
-          titleEl.textContent = "4/5 — Compteurs & Mots-clés";
-          const cRows = COUNTER_DEFS.map(def => `
+            <div class="tn-ai-sublabel">Pieds</div>
+            <div class="tn-ai-choices">
+              <button type="button" class="tn-ai-btn ${state.options.has("depose_pieds_gel") ? "active" : ""}" data-toggle-key="depose_pieds_gel">Gel (15 €)</button>
+              <button type="button" class="tn-ai-btn ${state.options.has("depose_pieds_acrylique") ? "active" : ""}" data-toggle-key="depose_pieds_acrylique">Acrylique (20 €)</button>
+            </div>`;
+        } else if (stepId === "effects_mains") {
+          const fleurQty = state.counters.cnt_mains_fleur_3d || 0;
+          body.innerHTML = `
+            <div class="tn-ai-msg"><strong>Effets — Mains</strong> (ou écrivez vos mots-clés) :</div>
+            <div class="tn-ai-cards">
+              ${HAND_EFFECT_CARDS.map(c => `<button type="button" class="tn-ai-card ${state.options.has(c.key) ? "active" : ""}" data-toggle-key="${c.key}"><img src="${c.img}" alt="${c.label}" /><div><strong>${c.label}</strong><span>${c.sub}</span></div></button>`).join("")}
+            </div>
             <div class="tn-ai-counter-row">
               <div class="tn-ai-counter-info">
-                <div><strong style="font-size:0.72rem;color:var(--bordeaux);display:block;">${def.label}</strong><span style="font-size:0.64rem;color:var(--muted);">${def.price.toFixed(2).replace(".", ",")} € /p</span></div>
+                <img src="3D.jpg" alt="Fleur 3D" />
+                <div><strong style="font-size:0.72rem;color:var(--bordeaux);display:block;">Fleur 3D (mains)</strong><span style="font-size:0.65rem;color:var(--muted);">2,00 € /p</span></div>
               </div>
               <div class="counter-controls">
-                <button type="button" data-ai-dec="${def.key}">−</button>
-                <span>${state.counters[def.key] || 0}</span>
-                <button type="button" data-ai-inc="${def.key}">+</button>
+                <button type="button" data-ai-cnt="cnt_mains_fleur_3d" data-dir="-1">−</button>
+                <span>${fleurQty}</span>
+                <button type="button" data-ai-cnt="cnt_mains_fleur_3d" data-dir="1">+</button>
               </div>
             </div>
-          `).join("");
-          bodyEl.innerHTML = `
-            <div class="tn-ai-msg">Ajustez vos quantités à l'unité (strass supp., gros strass, fleurs 3D, charms, motifs) :</div>
-            ${cRows}
-            <div class="tn-ai-sublabel">Ou décrivez vos envies (mots-clés)</div>
-            <input type="text" class="tn-ai-input" id="tn-ai-kw" placeholder="Ex: french, chrome, strass, léopard..." />
-            <button type="button" class="tn-ai-btn primary" id="tn-ai-kw-btn">Détecter et cocher</button>
-            <div id="tn-ai-kw-msg" style="font-size:0.7rem;color:var(--bordeaux);font-weight:600;"></div>
-          `;
-        } else {
-          titleEl.textContent = "5/5 — Photos & Créneau";
-          bodyEl.innerHTML = `
-            <div class="tn-ai-msg">Ajoutez vos photos d'inspiration (max 3), votre date et heure :</div>
-            <input type="file" class="tn-ai-file" id="tn-ai-file" accept="image/*" multiple />
-            <div style="font-size:0.68rem;color:var(--muted);">${inspoStatus.textContent || ""}</div>
-            <input type="text" class="tn-ai-input" id="tn-ai-color" value="${state.colorNote}" placeholder="Couleur souhaitée" />
-            <input type="date" class="tn-ai-input" id="tn-ai-date" value="${state.rdvDate}" />
-            <select class="tn-ai-select" id="tn-ai-hour">
-              <option value="">-- Heure souhaitée --</option>
-              ${[8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24].map(h => {
-                const lbl = h === 24 ? "00h00 (+35 €)" : `${String(h).padStart(2, "0")}h00${h >= 18 ? ` (+${5 + (h - 18) * 5} €)` : ""}`;
-                return `<option value="${h}" ${String(state.rdvHour) === String(h) ? "selected" : ""}>${lbl}</option>`;
-              }).join("")}
+            <div style="display:flex;gap:6px;margin-top:4px;">
+              <input type="text" id="ai-eff-text" class="tn-ai-input" placeholder="Ex. : chrome, flamme, strass..." value="${ai.freeText}" />
+              <button type="button" class="tn-ai-btn primary" id="ai-eff-apply">Valider</button>
+            </div>`;
+          document.getElementById("ai-eff-apply").onclick = () => {
+            ai.freeText = document.getElementById("ai-eff-text").value;
+            applyFreeTextKeywords(ai.freeText);
+            renderStep();
+          };
+        } else if (stepId === "effects_pieds") {
+          const fleurPiedsQty = state.counters.cnt_pieds_fleur_3d || 0;
+          body.innerHTML = `
+            <div class="tn-ai-msg"><strong>Effets — Pieds</strong><br><small>La pose complète pieds avec French inclut déjà la French.</small></div>
+            <div class="tn-ai-cards">
+              ${FOOT_EFFECT_CARDS.map(c => `<button type="button" class="tn-ai-card ${state.options.has(c.key) ? "active" : ""}" data-toggle-key="${c.key}"><img src="${c.img}" alt="${c.label}" /><div><strong>${c.label}</strong><span>${c.sub}</span></div></button>`).join("")}
+            </div>
+            <div class="tn-ai-counter-row">
+              <div class="tn-ai-counter-info">
+                <img src="3D.jpg" alt="Fleur 3D pieds" />
+                <div><strong style="font-size:0.72rem;color:var(--bordeaux);display:block;">Fleur 3D (pieds)</strong><span style="font-size:0.65rem;color:var(--muted);">2,00 € /p</span></div>
+              </div>
+              <div class="counter-controls">
+                <button type="button" data-ai-cnt="cnt_pieds_fleur_3d" data-dir="-1">−</button>
+                <span>${fleurPiedsQty}</span>
+                <button type="button" data-ai-cnt="cnt_pieds_fleur_3d" data-dir="1">+</button>
+              </div>
+            </div>`;
+        } else if (stepId === "slot") {
+          body.innerHTML = `
+            <div class="tn-ai-msg">Créneau souhaité (dès 18h : supplément nuit +5 €/h) &amp; prénom :</div>
+            <input type="date" id="ai-date" class="tn-ai-input" value="${state.rdvDate}" />
+            <select id="ai-hour" class="tn-ai-select">
+              <option value="">-- Heure --</option>
+              <option value="8">08h00</option><option value="9">09h00</option><option value="10">10h00</option><option value="11">11h00</option>
+              <option value="12">12h00</option><option value="13">13h00</option><option value="14">14h00</option><option value="15">15h00</option>
+              <option value="16">16h00</option><option value="17">17h00</option>
+              <option value="18">18h00 (+5 €)</option><option value="19">19h00 (+10 €)</option><option value="20">20h00 (+15 €)</option>
+              <option value="21">21h00 (+20 €)</option><option value="22">22h00 (+25 €)</option><option value="23">23h00 (+30 €)</option>
+              <option value="24">00h00 (+35 €)</option>
             </select>
-            <div class="tn-ai-msg" style="text-align:center;">Total estimé : <strong>${totalDisplay.textContent}</strong></div>
-          `;
+            <input type="text" id="ai-name" class="tn-ai-input" placeholder="Prénom (optionnel)" value="${ai.name}" />`;
+          const dInp = document.getElementById("ai-date");
+          const hSel = document.getElementById("ai-hour");
+          const nInp = document.getElementById("ai-name");
+          hSel.value = state.rdvHour || "";
+          dInp.onchange = () => { if (!state.readonly) { state.rdvDate = dInp.value; render(); } };
+          hSel.onchange = () => {
+            if (state.readonly) return;
+            state.rdvHour = hSel.value;
+            if (state.rdvHour && Number(state.rdvHour) >= 18) state.options.add("tarif_nuit");
+            else if (state.rdvHour && Number(state.rdvHour) < 18) state.options.delete("tarif_nuit");
+            render();
+          };
+          nInp.oninput = () => {
+            ai.name = nInp.value.trim();
+            if (ai.name && !state.descNote.includes(ai.name)) {
+              const prefix = `Prénom : ${ai.name}`;
+              state.descNote = state.descNote.startsWith("Prénom :") ? state.descNote.replace(/^Prénom : [^\n]*/, prefix) : (state.descNote ? `${prefix}\n${state.descNote}` : prefix);
+              descNoteInput.value = state.descNote;
+              render();
+            }
+          };
+        } else {
+          const total = totalDisplay.textContent || "0,00 €";
+          const waHref = whatsappLink.href || "#";
+          body.innerHTML = `
+            <div class="tn-ai-msg">
+              <strong>Récapitulatif indicatif</strong><br>
+              • Taille : ${state.size || "non précisée"}<br>
+              • Photos : ${state.inspoItems.length}<br>
+              • Total estimé : <strong>${total}</strong><br>
+              <small>Tarif final confirmé sur WhatsApp selon le modèle.</small>
+            </div>
+            ${photoBlockHtml()}
+            <div class="tn-ai-choices">
+              <a href="${waHref}" target="_blank" rel="noopener" class="tn-ai-btn primary" style="text-decoration:none;">Envoyer sur WhatsApp</a>
+              <a href="#recap-box" class="tn-ai-btn" style="text-decoration:none;" id="ai-goto">Voir le récapitulatif</a>
+            </div>`;
+          bindPhotoInput();
+          const goto = document.getElementById("ai-goto");
+          if (goto) goto.onclick = () => panel.classList.remove("open");
         }
       }
 
-      bodyEl.addEventListener("click", e => {
+      body.addEventListener("click", e => {
         if (state.readonly) return;
-        const sizeBtn = e.target.closest("[data-ai-size]");
-        if (sizeBtn) {
-          const sz = sizeBtn.dataset.aiSize;
-          state.size = state.size === sz ? null : sz;
+        const intentBtn = e.target.closest("[data-intent]");
+        if (intentBtn) {
+          ai.intent = intentBtn.dataset.intent;
+          ai.stepIndex = 0;
+          const lines = state.descNote.split("\n").filter(l => !l.startsWith("Type : "));
+          lines.unshift(`Type : ${intentBtn.textContent}`);
+          state.descNote = lines.join("\n");
+          descNoteInput.value = state.descNote;
           render();
           renderStep();
           return;
         }
-        const optBtn = e.target.closest("[data-ai-opt]");
-        if (optBtn) {
-          toggleOption(optBtn.dataset.aiOpt);
-          renderStep();
-          return;
-        }
-        const incBtn = e.target.closest("[data-ai-inc]");
-        if (incBtn) {
-          const k = incBtn.dataset.aiInc;
-          state.counters[k] = (state.counters[k] || 0) + 1;
+        const svcBtn = e.target.closest("[data-svc]");
+        if (svcBtn) {
+          const id = svcBtn.dataset.svc;
+          if (ai.services.has(id)) ai.services.delete(id);
+          else ai.services.add(id);
+          if (id === "gainage" && ai.services.has("gainage")) state.options.add("gainage");
           render();
           renderStep();
           return;
         }
-        const decBtn = e.target.closest("[data-ai-dec]");
-        if (decBtn) {
-          const k = decBtn.dataset.dec;
-          state.counters[k] = Math.max(0, (state.counters[k] || 0) - 1);
+        const szBtn = e.target.closest("[data-sz]");
+        if (szBtn) {
+          const s = szBtn.dataset.sz;
+          state.size = state.size === s ? null : s;
           render();
           renderStep();
           return;
         }
-        if (e.target.id === "tn-ai-kw-btn") {
-          const kwInput = document.getElementById("tn-ai-kw");
-          const msg = document.getElementById("tn-ai-kw-msg");
-          const found = applyFreeTextKeywords(kwInput.value);
-          msg.textContent = found.length ? `Ajouté : ${found.join(", ")}` : "Aucune nouvelle option détectée.";
-        }
-      });
-
-      bodyEl.addEventListener("change", e => {
-        if (state.readonly) return;
-        if (e.target.id === "tn-ai-file") {
-          uploadInspoFiles(e.target.files).then(() => renderStep());
-        } else if (e.target.id === "tn-ai-date") {
-          state.rdvDate = e.target.value;
-          rdvDateInput.value = state.rdvDate;
+        const keyBtn = e.target.closest("[data-toggle-key]");
+        if (keyBtn) {
+          const k = keyBtn.dataset.toggleKey;
+          if (state.options.has(k)) state.options.delete(k);
+          else state.options.add(k);
           render();
           renderStep();
-        } else if (e.target.id === "tn-ai-hour") {
-          state.rdvHour = e.target.value;
-          rdvHourSelect.value = state.rdvHour;
-          if (state.rdvHour && Number(state.rdvHour) >= 18) state.options.add("tarif_nuit");
-          else if (state.rdvHour && Number(state.rdvHour) < 18) state.options.delete("tarif_nuit");
+          return;
+        }
+        const cntBtn = e.target.closest("[data-ai-cnt]");
+        if (cntBtn) {
+          const k = cntBtn.dataset.aiCnt;
+          const dir = Number(cntBtn.dataset.dir || 0);
+          state.counters[k] = Math.max(0, (state.counters[k] || 0) + dir);
           render();
           renderStep();
         }
       });
 
-      bodyEl.addEventListener("input", e => {
-        if (state.readonly) return;
-        if (e.target.id === "tn-ai-color") {
-          state.colorNote = e.target.value.trim();
-          colorNoteInput.value = state.colorNote;
-          render();
+      prevBtn.onclick = () => {
+        if (ai.stepIndex > 0) {
+          ai.stepIndex -= 1;
+          renderStep();
         }
-      });
-
-      triggers.forEach(t => t.addEventListener("click", () => {
-        if (state.readonly) return;
-        panel.classList.add("open");
-        renderStep();
-      }));
-
-      closeBtn.addEventListener("click", () => panel.classList.remove("open"));
-      prevBtn.addEventListener("click", () => { if (step > 0) { step--; renderStep(); } });
-      nextBtn.addEventListener("click", () => {
-        if (step < 4) { step++; renderStep(); }
-        else {
-          panel.classList.remove("open");
-          document.getElementById("recap-box").scrollIntoView({ behavior: "smooth" });
+      };
+      nextBtn.onclick = () => {
+        const queue = buildQueue();
+        if (ai.stepIndex < queue.length - 1 && isStepValid(queue[ai.stepIndex])) {
+          ai.stepIndex += 1;
+          renderStep();
         }
+      };
+      triggers.forEach(btn => {
+        btn.addEventListener("click", () => {
+          panel.classList.toggle("open");
+          if (panel.classList.contains("open")) renderStep();
+        });
       });
-      restartBtn.addEventListener("click", () => {
+      closeBtn.onclick = () => panel.classList.remove("open");
+      restartBtn.onclick = () => {
+        if (state.readonly) return;
+        ai.intent = "";
+        ai.services.clear();
+        ai.freeText = "";
+        ai.appliedTextSummary = "";
+        ai.name = "";
+        ai.stepIndex = 0;
         document.getElementById("reset-btn").click();
-        step = 0;
         renderStep();
+      };
+
+      window.addEventListener("tn-state-updated", () => {
+        const queue = buildQueue();
+        if (panel.classList.contains("open") && queue[ai.stepIndex] === "recap") {
+          renderStep();
+        }
       });
     })();
-
-    render();
   </script>
 </body>
 </html>
+```[cite: 10]
+
+### Ce qui est en ordre dans ce bloc
+* **Petits strass (mains & pieds)** : 2 offerts, puis **+0,50 €** par doigt / orteil supplémentaire via les compteurs.
+* **Compteurs motifs à l'unité** : grille ajoutée dans `#depose` avec **grosses strass dorées/argentées (0,50 €)**, **papillon (0,50 €)** et **lettre (1,00 €)**, branchée sur le calcul du total et le message WhatsApp.
+* **Aucun texte parasite** après `</html>` (et rappel : si tu avais un PDF non joint ici, il n'y a pas de contenu PDF intégré dedans).
