@@ -199,7 +199,19 @@
       line-height: 1.05;
       margin-top: -4px;
     }
-    .hero p.sub { font-size: 0.76rem; color: var(--muted); margin: 4px auto 6px; max-width: 580px; }
+    .hero p.sub { font-size: 0.76rem; color: var(--muted); margin: 4px auto 6px; max-width: 620px; }
+    .indicative-banner {
+      display: inline-block;
+      background: #fff;
+      border: 1px solid var(--gold);
+      color: var(--bordeaux);
+      padding: 4px 11px;
+      border-radius: 10px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      margin: 2px auto 6px;
+      max-width: 640px;
+    }
     .zoom-tip {
       font-size: 0.73rem;
       color: var(--bordeaux);
@@ -614,8 +626,8 @@
       right: 12px;
       bottom: 132px;
       z-index: 1001;
-      width: min(350px, calc(100vw - 24px));
-      max-height: 72vh;
+      width: min(370px, calc(100vw - 24px));
+      max-height: 76vh;
       background: var(--card);
       border: 1.5px solid var(--rose-dark);
       border-radius: 16px;
@@ -655,7 +667,7 @@
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 8px 10px;
-      font-size: 0.78rem;
+      font-size: 0.77rem;
       color: var(--text);
     }
     .tn-ai-choices {
@@ -668,25 +680,64 @@
       border: 1.5px solid var(--rose-dark);
       color: var(--bordeaux);
       border-radius: 999px;
-      padding: 6px 11px;
-      font-size: 0.74rem;
+      padding: 5px 10px;
+      font-size: 0.72rem;
       font-weight: 700;
       cursor: pointer;
       font-family: inherit;
     }
-    .tn-ai-btn:hover { background: var(--accent-bg); }
+    .tn-ai-btn.active {
+      background: var(--accent-bg);
+      border-color: var(--bordeaux);
+      box-shadow: inset 0 0 0 1px var(--bordeaux);
+    }
     .tn-ai-btn.primary {
       background: var(--bordeaux);
       color: #fff;
       border-color: var(--bordeaux);
     }
+    .tn-ai-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .tn-ai-cards {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .tn-ai-card {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 5px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+    }
+    .tn-ai-card.active {
+      border-color: var(--bordeaux);
+      background: var(--accent-bg);
+    }
+    .tn-ai-card img {
+      width: 30px;
+      height: 30px;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .tn-ai-card strong { display: block; font-size: 0.71rem; color: var(--bordeaux); line-height: 1.15; }
+    .tn-ai-card span { display: block; font-size: 0.65rem; color: var(--muted); }
     .tn-ai-input, .tn-ai-select, .tn-ai-file {
       width: 100%;
       padding: 7px 10px;
       border: 1.5px solid var(--border);
       border-radius: 10px;
       font-family: inherit;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       background: #fff;
     }
     .tn-ai-file {
@@ -694,10 +745,19 @@
       border-color: var(--gold);
       cursor: pointer;
     }
-    .tn-ai-foot {
+    .tn-ai-nav {
       padding: 8px 12px;
       border-top: 1px solid var(--border);
       background: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+    .tn-ai-foot {
+      padding: 6px 12px;
+      border-top: 1px solid var(--border);
+      background: #fdf6f4;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -789,6 +849,7 @@
         </div>
       </div>
       <p class="sub">Calculez votre estimation en direct et envoyez votre récapitulatif sur WhatsApp.</p>
+      <div class="indicative-banner">Prix indicatif : aucun flyer ne peut couvrir tous les modèles. Le tarif final dépend de votre inspiration, des détails réalisés et de la validation de Twins Nails.</div>
       <div class="duo-top-badge">Mains + Pieds dès la taille M : −3 € appliqués automatiquement !</div>
       <div class="zoom-tip">Astuce : zoomez sur l'écran pour mieux voir les modèles et les petites vignettes.</div>
       <div class="quick-nav">
@@ -826,7 +887,6 @@
         <button type="button" class="option-pill" data-size="XL" data-price="55"><strong>XL</strong><span>55 €</span></button>
         <button type="button" class="option-pill" data-size="XXL" data-price="65"><strong>XXL</strong><span>65 €</span></button>
       </div>
-      <p class="help-note" style="margin-top:6px;">Si votre longueur est entre deux tailles, le tarif passe au palier supérieur.</p>
 
       <h3 id="gainage-section" class="scroll-section">Gainage &amp; Prestations complémentaires</h3>
       <div class="options-grid">
@@ -846,7 +906,7 @@
           <strong>Dégradé</strong><span id="price-degrade">+3 €</span>
         </button>
         <button type="button" class="option-pill" data-key="chrome" data-group="mains" data-price="2" data-price-large="2">
-          <strong>Chrome</strong><span id="price-chrome">+2 € (ajoute French)</span>
+          <strong>Chrome</strong><span id="price-chrome">+2 €</span>
         </button>
         <button type="button" class="option-pill" data-key="french" data-group="mains" data-price="5" data-price-large="3">
           <div class="option-pill-row"><div><strong>French</strong><span id="price-french">+5 €</span></div><img class="option-thumb" src="french.jpg" alt="French" /></div>
@@ -1005,13 +1065,13 @@
 
       <div class="recap-box">
         <div class="recap-header">
-          <strong>Votre récapitulatif</strong>
+          <strong>Votre récapitulatif (indicatif)</strong>
           <button type="button" class="btn-reset" id="reset-btn">Tout réinitialiser</button>
         </div>
         <div id="recap-list"></div>
         <div class="recap-footer">
           <div class="total-block">
-            <span>Total estimé</span>
+            <span>Total estimé (indicatif)</span>
             <strong id="total-display">0,00 €</strong>
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;">
@@ -1030,15 +1090,15 @@
           <span class="guide-chevron" aria-hidden="true">▾</span>
         </summary>
         <div class="guide-body">
-          <p class="sub">Composez votre rendez-vous à votre rythme et visualisez votre estimation avant d'envoyer votre demande.</p>
+          <p class="sub">Composez votre rendez-vous à votre rythme et visualisez votre estimation indicative avant d'envoyer votre demande.</p>
           <div class="guide-list">
             <div class="guide-step">
-              <strong>1. Taille &amp; designs</strong>
-              Sélectionnez une taille uniquement si besoin (cliquez à nouveau pour décocher), puis ajoutez vos envies (vernis couleur unie, dégradé, chrome, French, effet léopard, zèbre, relief ou fleur 3D).
+              <strong>1. Prestations &amp; photos</strong>
+              Cochez une ou plusieurs prestations (manucure, gainage, pédicure, soins des pieds, dépose) et ajoutez jusqu'à 3 photos d'inspiration.
             </div>
             <div class="guide-step">
-              <strong>2. Prestations &amp; pieds</strong>
-              Ajoutez vos prestations complémentaires (vernis sur ongles naturels, gainage, remplissage, pédicure, soin des pieds ou dépose).
+              <strong>2. Vignettes ou texte libre</strong>
+              Cliquez sur les vignettes ou écrivez vos mots-clés dans l'assistant puis validez pour cocher automatiquement les options.
             </div>
             <div class="guide-step">
               <strong>3. Date, heure &amp; nuit (8h–00h)</strong>
@@ -1046,7 +1106,7 @@
             </div>
             <div class="guide-step">
               <strong>4. Validation WhatsApp</strong>
-              Ajoutez jusqu'à 3 photos d'inspiration, votre couleur et envoyez la demande sur WhatsApp pour validation définitive du créneau.
+              Le tarif reste indicatif selon la complexité de votre modèle et est confirmé par Twins Nails sur WhatsApp.
             </div>
           </div>
         </div>
@@ -1090,7 +1150,7 @@
 
       <h2 style="margin-top:12px;">Informations tarifaires</h2>
       <div class="info-box" style="margin-top:6px;">
-        <p><strong>Devis approximatif :</strong> tous les modèles ne sont pas inclus dans la base tarifaire (ni en S ni en M/L/XL/XXL). Le tarif final dépend de la complexité du modèle et est confirmé par Twins Nails sur WhatsApp ou message privé.</p>
+        <p><strong>Devis indicatif :</strong> tous les modèles ne sont pas inclus dans un flyer ni dans la base tarifaire (ni en S ni en M/L/XL/XXL). Le tarif final dépend du modèle d'inspiration, des détails réalisés et est confirmé par Twins Nails sur WhatsApp ou message privé.</p>
       </div>
 
       <h2 style="margin-top:12px;">Fidélité, Parrainage &amp; Garantie</h2>
@@ -1114,7 +1174,7 @@
   <div class="sticky-wa-bar">
     <div class="sticky-wa-inner">
       <div class="sticky-total">
-        <small>Total estimé</small>
+        <small>Total estimé (indicatif)</small>
         <strong id="sticky-total-val">0,00 €</strong>
         <span class="sticky-duo" id="sticky-duo-note"></span>
       </div>
@@ -1127,13 +1187,17 @@
 
   <div class="tn-ai-panel" id="tn-ai-panel" aria-label="Assistant de devis Twins Nails">
     <div class="tn-ai-head">
-      <span>Assistant Twins Nails</span>
+      <span id="tn-ai-title">Assistant Twins Nails</span>
       <button type="button" class="tn-ai-close" id="tn-ai-close" aria-label="Fermer">✕</button>
     </div>
     <div class="tn-ai-body" id="tn-ai-body"></div>
+    <div class="tn-ai-nav">
+      <button type="button" class="tn-ai-btn" id="tn-ai-prev">Précédent</button>
+      <button type="button" class="tn-ai-btn primary" id="tn-ai-next">Suivant</button>
+    </div>
     <div class="tn-ai-foot">
       <button type="button" class="btn-reset" id="tn-ai-restart">Recommencer</button>
-      <span style="font-size:0.68rem;color:var(--muted);">Estimation indicative</span>
+      <span style="font-size:0.67rem;color:var(--muted);">Tarif indicatif</span>
     </div>
   </div>
 
@@ -1243,9 +1307,6 @@
           state.options.delete(key);
         } else {
           state.options.add(key);
-          if (key === "chrome" && !state.options.has("french")) {
-            state.options.add("french");
-          }
           if (key === "tarif_nuit" && (!state.rdvHour || Number(state.rdvHour) < 18)) {
             state.rdvHour = "18";
             rdvHourSelect.value = "18";
@@ -1448,7 +1509,7 @@
         ? `\nSupplément nuit : ${nightInfo.label} (+${formatEur(nightInfo.amount)})`
         : "";
       const text = encodeURIComponent(
-        `Bonjour Twins Nails ! Voici mon devis approximatif :\n${summary}${slotLine}${nightLine}\n${hasDuo ? `Remise Duo Mains + Pieds (M/L/XL/XXL) : −${formatEur(DUO_DISCOUNT)}\n` : ""}Total estimé : ${formatEur(total)}\nNote : tous les modèles ne sont pas inclus, tarif final à confirmer avec vous.${state.colorNote ? `\nCouleurs : ${state.colorNote}` : ""}${state.descNote ? `\nDescription : ${state.descNote}` : ""}${photoLine}\nVoir le devis : ${shareUrl}`
+        `Bonjour Twins Nails ! Voici mon devis indicatif :\n${summary}${slotLine}${nightLine}\n${hasDuo ? `Remise Duo Mains + Pieds (M/L/XL/XXL) : −${formatEur(DUO_DISCOUNT)}\n` : ""}Total estimé (indicatif) : ${formatEur(total)}\nNote : prix indicatif, aucun flyer ne couvre tous les modèles. Tarif final selon inspiration/détails à confirmer avec vous.${state.colorNote ? `\nCouleurs : ${state.colorNote}` : ""}${state.descNote ? `\nDescription : ${state.descNote}` : ""}${photoLine}\nVoir le devis : ${shareUrl}`
       );
       return WHATSAPP_NUMBER
         ? `https://wa.me/${WHATSAPP_NUMBER}?text=${text}`
@@ -1485,9 +1546,7 @@
         const priceEl = document.getElementById(`price-${key}`);
         if (priceEl && btn.dataset.priceLarge !== undefined) {
           const val = isLarge ? Number(btn.dataset.priceLarge) : Number(btn.dataset.price);
-          priceEl.textContent = key === "chrome"
-            ? `+${val.toString().replace(".", ",")} € (ajoute French)`
-            : `+${val.toString().replace(".", ",")} €`;
+          priceEl.textContent = `+${val.toString().replace(".", ",")} €`;
         }
       });
 
@@ -1608,48 +1667,133 @@
 
     render();
 
-    // Assistant guidé Twins Nails (avec envoi direct des photos)
+    // Assistant guidé multi-choix Twins Nails
     (() => {
       const openBtn = document.getElementById("tn-ai-open");
       const closeBtn = document.getElementById("tn-ai-close");
       const panel = document.getElementById("tn-ai-panel");
+      const titleEl = document.getElementById("tn-ai-title");
       const body = document.getElementById("tn-ai-body");
+      const prevBtn = document.getElementById("tn-ai-prev");
+      const nextBtn = document.getElementById("tn-ai-next");
       const restartBtn = document.getElementById("tn-ai-restart");
 
+      const SERVICES = [
+        { id: "manucure", label: "Manucure / Pose" },
+        { id: "gainage", label: "Gainage" },
+        { id: "pedicure", label: "Pédicure" },
+        { id: "soins", label: "Soins des pieds" },
+        { id: "depose", label: "Dépose" }
+      ];
+
+      const EFFECT_CARDS = [
+        { key: "french", label: "French", sub: "Vignette", img: "french.jpg" },
+        { key: "french_reverse", label: "French reverse", sub: "Vignette", img: "french-revers.jpg" },
+        { key: "chrome", label: "Chrome", sub: "+2 €", img: "chrome.jpg" },
+        { key: "degrade", label: "Dégradé", sub: "Effet", img: "Galerie1.jpg" },
+        { key: "effet_animal_leopard", label: "Léopard", sub: "Animal", img: "leopard.jpg" },
+        { key: "effet_animal_zebre", label: "Zèbre", sub: "Animal", img: "zebre.jpg" },
+        { key: "effet_animal_vache", label: "Vache", sub: "Animal", img: "vache.jpg" },
+        { key: "relief4", label: "Relief 4 doigts", sub: "3D", img: "relief.jpg" },
+        { key: "niv1", label: "Niveau 1", sub: "Combiné", img: "chrome.jpg" },
+        { key: "niv2", label: "Niveau 2", sub: "Combiné", img: "3D.jpg" },
+        { key: "mains_flamme", label: "Effet flamme", sub: "+10 €", img: "Flamme.jpg" },
+        { key: "mains_papillon", label: "Effet papillon", sub: "+15 €", img: "Papillon.jpg" },
+        { key: "strass", label: "Strass offerts", sub: "0 €", img: "Galerie2.jpg" }
+      ];
+
       const ai = {
-        step: 0,
-        type: "",
-        size: null,
-        depose: "",
-        date: "",
-        hour: "",
-        name: ""
+        services: new Set(),
+        freeText: "",
+        appliedTextSummary: "",
+        deposeMains: "none",
+        deposePieds: "none",
+        remplissage: false,
+        pedicureBase: "",
+        soinChoice: "",
+        name: "",
+        stepIndex: 0
       };
 
-      function togglePanel(show) {
-        panel.classList.toggle("open", show);
-        if (show && !body.innerHTML.trim()) renderStep();
+      function normalize(str) {
+        return (str || "")
+          .toLowerCase()
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "");
       }
 
-      openBtn.addEventListener("click", () => togglePanel(!panel.classList.contains("open")));
-      closeBtn.addEventListener("click", () => togglePanel(false));
-      restartBtn.addEventListener("click", () => {
-        Object.assign(ai, { step: 0, type: "", size: null, depose: "", date: "", hour: "", name: "" });
-        renderStep();
-      });
+      function applyFreeTextKeywords(rawText) {
+        const t = normalize(rawText);
+        if (!t.trim() || state.readonly) return [];
+        const matched = [];
+        const rules = [
+          { re: /\bfrench\s*reverse\b/, key: "french_reverse", label: "French reverse" },
+          { re: /\bfrench\b/, key: "french", label: "French" },
+          { re: /\bchrome\b/, key: "chrome", label: "Chrome" },
+          { re: /\bdegrade\b|\bbaby\s*boomer\b/, key: "degrade", label: "Dégradé" },
+          { re: /\bleopard\b/, key: "effet_animal_leopard", label: "Effet léopard" },
+          { re: /\bzebre\b/, key: "effet_animal_zebre", label: "Effet zèbre" },
+          { re: /\bvache\b/, key: "effet_animal_vache", label: "Effet vache" },
+          { re: /\brelief\b/, key: "relief4", label: "Relief 4 doigts" },
+          { re: /\bflamme\b/, key: "mains_flamme", label: "Effet flamme" },
+          { re: /\bpapillon\b/, key: "mains_papillon", label: "Effet papillon" },
+          { re: /\bstrass\b/, key: "strass", label: "Strass offerts" },
+          { re: /\bgainage\b/, key: "gainage", label: "Gainage" },
+          { re: /\bremplissage\b/, key: "remplissage", label: "Remplissage (+12 €)" }
+        ];
+        rules.forEach(r => {
+          if (r.re.test(t)) {
+            state.options.add(r.key);
+            matched.push(r.label);
+          }
+        });
+        if (/\bxxl\b/.test(t)) { state.size = "XXL"; matched.push("Taille XXL"); }
+        else if (/\bxl\b/.test(t)) { state.size = "XL"; matched.push("Taille XL"); }
+        else if (/\b(taille\s*l|\bl\b)/.test(t)) { state.size = "L"; matched.push("Taille L"); }
+        else if (/\b(taille\s*m|\bm\b)/.test(t)) { state.size = "M"; matched.push("Taille M"); }
+        else if (/\b(taille\s*s|\bs\b)/.test(t)) { state.size = "S"; matched.push("Taille S"); }
+
+        if (/gros\s*strass/.test(t)) { state.counters.cnt_strass_gros = Math.max(1, state.counters.cnt_strass_gros || 0); matched.push("Gros strass"); }
+        if (/fleur\s*3d/.test(t)) { state.counters.cnt_fleur_3d = Math.max(1, state.counters.cnt_fleur_3d || 0); matched.push("Fleur 3D"); }
+        if (/charm|bijou/.test(t)) { state.counters.cnt_charm = Math.max(1, state.counters.cnt_charm || 0); matched.push("Charm / Bijou"); }
+
+        ai.appliedTextSummary = matched.length ? `Coché : ${matched.join(", ")}` : "Aucune option reconnue (tu peux cocher à la main).";
+        render();
+        return matched;
+      }
+
+      function buildQueue() {
+        const q = ["services"];
+        if (ai.services.has("manucure")) q.push("size");
+        if (ai.services.has("gainage") || ai.services.has("manucure")) q.push("remplissage");
+        if (ai.services.has("pedicure")) q.push("pedicure");
+        if (ai.services.has("soins")) q.push("soins");
+        if (ai.services.has("depose")) q.push("depose");
+        q.push("effects");
+        q.push("slot");
+        q.push("recap");
+        return q;
+      }
+
+      function isStepValid(stepId) {
+        if (stepId === "services") {
+          return ai.services.size > 0 || state.inspoItems.length > 0 || ai.freeText.trim().length > 0;
+        }
+        if (stepId === "size") return Boolean(state.size);
+        return true;
+      }
 
       function photoBlockHtml() {
-        const count = state.inspoItems.length;
-        const statusText = inspoStatus.textContent || (count ? `${count} photo(s) ajoutée(s).` : "3 photos max (ImgBB).");
+        const statusText = inspoStatus.textContent || "3 photos max (ImgBB).";
         const thumbs = state.inspoItems.map((it, idx) => {
           const src = it.hostedUrl || it.localUrl || "";
-          return src ? `<img src="${src}" alt="Photo ${idx + 1}" style="width:48px;height:48px;object-fit:cover;border-radius:6px;border:1px solid var(--border);" />` : "";
+          return src ? `<img src="${src}" alt="Photo ${idx + 1}" style="width:46px;height:46px;object-fit:cover;border-radius:6px;border:1px solid var(--border);" />` : "";
         }).join("");
         return `
           <div style="background:#fff;border:1px solid var(--border);border-radius:10px;padding:8px;">
-            <div style="font-size:0.73rem;font-weight:700;color:var(--bordeaux);margin-bottom:4px;">Envoyer une photo d'inspiration</div>
+            <div style="font-size:0.72rem;font-weight:700;color:var(--bordeaux);margin-bottom:4px;">Photos d'inspiration (direct)</div>
             <input type="file" id="ai-photo-input" class="tn-ai-file" accept="image/*" multiple />
-            <div style="font-size:0.69rem;color:var(--muted);margin-top:4px;">${statusText}</div>
+            <div style="font-size:0.68rem;color:var(--muted);margin-top:4px;">${statusText}</div>
             ${thumbs ? `<div style="display:flex;gap:6px;margin-top:6px;">${thumbs}</div>` : ""}
           </div>`;
       }
@@ -1664,89 +1808,222 @@
       }
 
       function renderStep() {
-        if (ai.step === 0) {
+        const queue = buildQueue();
+        if (ai.stepIndex >= queue.length) ai.stepIndex = queue.length - 1;
+        const stepId = queue[ai.stepIndex];
+        titleEl.textContent = `Assistant Twins Nails (${ai.stepIndex + 1}/${queue.length})`;
+
+        prevBtn.disabled = ai.stepIndex === 0;
+        nextBtn.disabled = stepId === "recap" || !isStepValid(stepId);
+
+        if (stepId === "services") {
           body.innerHTML = `
-            <div class="tn-ai-msg">Coucou ! Tu as une photo d'inspiration, tu veux du freestyle, ou tu veux juste prendre rendez-vous ?</div>
-            ${photoBlockHtml()}
+            <div class="tn-ai-msg">Que veux-tu faire ? (choix multiple possible)</div>
             <div class="tn-ai-choices">
-              <button class="tn-ai-btn" data-type="Photo d'inspiration">Photo d'inspiration</button>
-              <button class="tn-ai-btn" data-type="Freestyle">Freestyle</button>
-              <button class="tn-ai-btn" data-type="RDV simple">RDV simple</button>
+              ${SERVICES.map(s => `<button type="button" class="tn-ai-btn ${ai.services.has(s.id) ? "active" : ""}" data-svc="${s.id}">${s.label}</button>`).join("")}
+            </div>
+            ${photoBlockHtml()}
+            <div style="background:#fff;border:1px solid var(--border);border-radius:10px;padding:8px;">
+              <div style="font-size:0.72rem;font-weight:700;color:var(--bordeaux);margin-bottom:4px;">Écrire ce que tu veux (ex. : french, zèbre, strass, XL)</div>
+              <input type="text" id="ai-free-text" class="tn-ai-input" placeholder="Tape tes mots-clés..." value="${ai.freeText}" />
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:6px;">
+                <button type="button" class="tn-ai-btn primary" id="ai-apply-text">Valider / Appliquer</button>
+                <span style="font-size:0.68rem;color:var(--bordeaux);">${ai.appliedTextSummary}</span>
+              </div>
             </div>`;
           bindPhotoInput();
-          body.querySelectorAll("[data-type]").forEach(b => b.onclick = () => {
-            ai.type = b.dataset.type;
-            ai.step = 1;
-            renderStep();
+          body.querySelectorAll("[data-svc]").forEach(btn => {
+            btn.onclick = () => {
+              const id = btn.dataset.svc;
+              if (ai.services.has(id)) ai.services.delete(id);
+              else ai.services.add(id);
+              if (id === "gainage" && ai.services.has("gainage") && !state.readonly) {
+                state.options.add("gainage");
+                render();
+              }
+              renderStep();
+            };
           });
-        } else if (ai.step === 1) {
+          const freeInp = document.getElementById("ai-free-text");
+          freeInp.addEventListener("input", () => {
+            ai.freeText = freeInp.value;
+            nextBtn.disabled = !isStepValid(stepId);
+          });
+          document.getElementById("ai-apply-text").onclick = () => {
+            ai.freeText = freeInp.value;
+            applyFreeTextKeywords(ai.freeText);
+            renderStep();
+          };
+        } else if (stepId === "size") {
+          const sizes = [
+            { s: "S", p: "25 €" },
+            { s: "M", p: "35 €" },
+            { s: "L", p: "40 €" },
+            { s: "XL", p: "55 €" },
+            { s: "XXL", p: "65 €" }
+          ];
           body.innerHTML = `
-            <div class="tn-ai-msg">Quelle longueur tu vises ?<br><small>Si c'est entre deux tailles, on compte au palier supérieur.</small></div>
+            <div class="tn-ai-msg">Choisis la longueur souhaitée :</div>
             <div class="tn-ai-choices">
-              <button class="tn-ai-btn" data-sz="S">S (25 €)</button>
-              <button class="tn-ai-btn" data-sz="M">M (35 €)</button>
-              <button class="tn-ai-btn" data-sz="L">L (40 €)</button>
-              <button class="tn-ai-btn" data-sz="XL">XL (55 €)</button>
-              <button class="tn-ai-btn" data-sz="XXL">XXL (65 €)</button>
+              ${sizes.map(x => `<button type="button" class="tn-ai-btn ${state.size === x.s ? "active" : ""}" data-sz="${x.s}">${x.s} (${x.p})</button>`).join("")}
             </div>`;
-          body.querySelectorAll("[data-sz]").forEach(b => b.onclick = () => {
-            ai.size = b.dataset.sz;
-            ai.step = 2;
-            renderStep();
+          body.querySelectorAll("[data-sz]").forEach(btn => {
+            btn.onclick = () => {
+              if (state.readonly) return;
+              state.size = state.size === btn.dataset.sz ? null : btn.dataset.sz;
+              render();
+              renderStep();
+            };
           });
-        } else if (ai.step === 2) {
+        } else if (stepId === "remplissage") {
           body.innerHTML = `
-            <div class="tn-ai-msg">As-tu une dépose à faire avant la pose ?</div>
+            <div class="tn-ai-msg">Souhaites-tu un <strong>remplissage</strong> (+12 €) ?</div>
             <div class="tn-ai-choices">
-              <button class="tn-ai-btn" data-dep="none">Non</button>
-              <button class="tn-ai-btn" data-dep="depose_mains_gel">Dépose gel (15 €)</button>
-              <button class="tn-ai-btn" data-dep="depose_mains_acrylique">Dépose acrylique (20 €)</button>
-              <button class="tn-ai-btn" data-dep="depose_vernis">Dépose vernis (10 €)</button>
+              <button type="button" class="tn-ai-btn ${state.options.has("remplissage") ? "active" : ""}" id="ai-remp-yes">Oui, remplissage (+12 €)</button>
+              <button type="button" class="tn-ai-btn ${!state.options.has("remplissage") ? "active" : ""}" id="ai-remp-no">Non</button>
             </div>`;
-          body.querySelectorAll("[data-dep]").forEach(b => b.onclick = () => {
-            ai.depose = b.dataset.dep;
-            ai.step = 3;
+          document.getElementById("ai-remp-yes").onclick = () => {
+            if (state.readonly) return;
+            state.options.add("remplissage");
+            render();
             renderStep();
-          });
-        } else if (ai.step === 3) {
+          };
+          document.getElementById("ai-remp-no").onclick = () => {
+            if (state.readonly) return;
+            state.options.delete("remplissage");
+            render();
+            renderStep();
+          };
+        } else if (stepId === "pedicure") {
           body.innerHTML = `
-            <div class="tn-ai-msg">Quel jour et à quelle heure ?<br><small>Dès 18h : tarif de nuit (+5 € / heure jusqu'à minuit).</small></div>
-            <input type="date" id="ai-date" class="tn-ai-input" value="${ai.date}" />
+            <div class="tn-ai-msg">Option pédicure :</div>
+            <div class="tn-ai-choices">
+              <button type="button" class="tn-ai-btn ${state.options.has("vernis_naturels_pieds") ? "active" : ""}" data-pk="vernis_naturels_pieds">Vernis naturels (25 €)</button>
+              <button type="button" class="tn-ai-btn ${state.options.has("pose_pedicure_complet") ? "active" : ""}" data-pk="pose_pedicure_complet">Pose complète (29 €)</button>
+            </div>`;
+          body.querySelectorAll("[data-pk]").forEach(btn => {
+            btn.onclick = () => {
+              if (state.readonly) return;
+              const k = btn.dataset.pk;
+              if (state.options.has(k)) state.options.delete(k);
+              else state.options.add(k);
+              render();
+              renderStep();
+            };
+          });
+        } else if (stepId === "soins") {
+          body.innerHTML = `
+            <div class="tn-ai-msg">Soins des pieds :</div>
+            <div class="tn-ai-choices">
+              <button type="button" class="tn-ai-btn ${state.options.has("soin_pieds_complet") ? "active" : ""}" data-sk="soin_pieds_complet">Soin complet (30 €)</button>
+              <button type="button" class="tn-ai-btn ${state.options.has("supplement_soin_pieds") ? "active" : ""}" data-sk="supplement_soin_pieds">Remise soin + pédicure (−15 €)</button>
+              <button type="button" class="tn-ai-btn ${state.options.has("soin_pieds_rallongement_simple") ? "active" : ""}" data-sk="soin_pieds_rallongement_simple">Soin + 2 pouces simple (35 €)</button>
+              <button type="button" class="tn-ai-btn ${state.options.has("soin_pieds_rallongement_french") ? "active" : ""}" data-sk="soin_pieds_rallongement_french">Soin + 2 pouces French (37 €)</button>
+            </div>`;
+          body.querySelectorAll("[data-sk]").forEach(btn => {
+            btn.onclick = () => {
+              if (state.readonly) return;
+              const k = btn.dataset.sk;
+              if (state.options.has(k)) state.options.delete(k);
+              else state.options.add(k);
+              render();
+              renderStep();
+            };
+          });
+        } else if (stepId === "depose") {
+          body.innerHTML = `
+            <div class="tn-ai-msg">Dépose séparée (pour anticiper le temps de pose) :</div>
+            <div style="font-size:0.71rem;font-weight:700;color:var(--bordeaux);">Mains</div>
+            <div class="tn-ai-choices">
+              <button type="button" class="tn-ai-btn ${state.options.has("depose_mains_gel") ? "active" : ""}" data-dk="depose_mains_gel">Gel (15 €)</button>
+              <button type="button" class="tn-ai-btn ${state.options.has("depose_mains_acrylique") ? "active" : ""}" data-dk="depose_mains_acrylique">Acrylique (20 €)</button>
+              <button type="button" class="tn-ai-btn ${state.options.has("depose_vernis") ? "active" : ""}" data-dk="depose_vernis">Vernis (10 €)</button>
+            </div>
+            <div style="font-size:0.71rem;font-weight:700;color:var(--bordeaux);margin-top:4px;">Pieds</div>
+            <div class="tn-ai-choices">
+              <button type="button" class="tn-ai-btn ${state.options.has("depose_pieds_gel") ? "active" : ""}" data-dk="depose_pieds_gel">Gel (15 €)</button>
+              <button type="button" class="tn-ai-btn ${state.options.has("depose_pieds_acrylique") ? "active" : ""}" data-dk="depose_pieds_acrylique">Acrylique (20 €)</button>
+            </div>`;
+          body.querySelectorAll("[data-dk]").forEach(btn => {
+            btn.onclick = () => {
+              if (state.readonly) return;
+              const k = btn.dataset.dk;
+              if (state.options.has(k)) state.options.delete(k);
+              else state.options.add(k);
+              render();
+              renderStep();
+            };
+          });
+        } else if (stepId === "effects") {
+          body.innerHTML = `
+            <div class="tn-ai-msg">Effets &amp; vignettes (ou écris pour cocher) :</div>
+            <div class="tn-ai-cards">
+              ${EFFECT_CARDS.map(c => `<button type="button" class="tn-ai-card ${state.options.has(c.key) ? "active" : ""}" data-ek="${c.key}"><img src="${c.img}" alt="${c.label}" /><div><strong>${c.label}</strong><span>${c.sub}</span></div></button>`).join("")}
+            </div>
+            <div style="display:flex;gap:6px;margin-top:4px;">
+              <input type="text" id="ai-eff-text" class="tn-ai-input" placeholder="Ex. : chrome, flamme, strass..." value="${ai.freeText}" />
+              <button type="button" class="tn-ai-btn primary" id="ai-eff-apply">Valider</button>
+            </div>`;
+          body.querySelectorAll("[data-ek]").forEach(btn => {
+            btn.onclick = () => {
+              if (state.readonly) return;
+              const k = btn.dataset.ek;
+              if (state.options.has(k)) state.options.delete(k);
+              else state.options.add(k);
+              render();
+              renderStep();
+            };
+          });
+          document.getElementById("ai-eff-apply").onclick = () => {
+            ai.freeText = document.getElementById("ai-eff-text").value;
+            applyFreeTextKeywords(ai.freeText);
+            renderStep();
+          };
+        } else if (stepId === "slot") {
+          body.innerHTML = `
+            <div class="tn-ai-msg">Créneau souhaité (dès 18h : supplément nuit +5 €/h) &amp; prénom :</div>
+            <input type="date" id="ai-date" class="tn-ai-input" value="${state.rdvDate}" />
             <select id="ai-hour" class="tn-ai-select">
               <option value="">-- Heure --</option>
-              <option value="8">08h00</option><option value="9">09h00</option>
-              <option value="10">10h00</option><option value="11">11h00</option>
-              <option value="12">12h00</option><option value="13">13h00</option>
-              <option value="14">14h00</option><option value="15">15h00</option>
+              <option value="8">08h00</option><option value="9">09h00</option><option value="10">10h00</option><option value="11">11h00</option>
+              <option value="12">12h00</option><option value="13">13h00</option><option value="14">14h00</option><option value="15">15h00</option>
               <option value="16">16h00</option><option value="17">17h00</option>
-              <option value="18">18h00 (+5 €)</option><option value="19">19h00 (+10 €)</option>
-              <option value="20">20h00 (+15 €)</option><option value="21">21h00 (+20 €)</option>
-              <option value="22">22h00 (+25 €)</option><option value="23">23h00 (+30 €)</option>
+              <option value="18">18h00 (+5 €)</option><option value="19">19h00 (+10 €)</option><option value="20">20h00 (+15 €)</option>
+              <option value="21">21h00 (+20 €)</option><option value="22">22h00 (+25 €)</option><option value="23">23h00 (+30 €)</option>
               <option value="24">00h00 (+35 €)</option>
             </select>
-            <input type="text" id="ai-name" class="tn-ai-input" placeholder="Ton prénom (optionnel)" value="${ai.name}" />
-            ${photoBlockHtml()}
-            <button class="tn-ai-btn primary" id="ai-apply">Voir mon devis</button>`;
-          bindPhotoInput();
-          document.getElementById("ai-apply").onclick = () => {
-            ai.date = document.getElementById("ai-date").value;
-            ai.hour = document.getElementById("ai-hour").value;
-            ai.name = document.getElementById("ai-name").value.trim();
-            applyToSite();
-            ai.step = 4;
-            renderStep();
+            <input type="text" id="ai-name" class="tn-ai-input" placeholder="Prénom (optionnel)" value="${ai.name}" />`;
+          const dInp = document.getElementById("ai-date");
+          const hSel = document.getElementById("ai-hour");
+          const nInp = document.getElementById("ai-name");
+          hSel.value = state.rdvHour || "";
+          dInp.onchange = () => { if (!state.readonly) { state.rdvDate = dInp.value; render(); } };
+          hSel.onchange = () => {
+            if (state.readonly) return;
+            state.rdvHour = hSel.value;
+            if (state.rdvHour && Number(state.rdvHour) >= 18) state.options.add("tarif_nuit");
+            else if (state.rdvHour && Number(state.rdvHour) < 18) state.options.delete("tarif_nuit");
+            render();
+          };
+          nInp.oninput = () => {
+            ai.name = nInp.value.trim();
+            if (ai.name && !state.descNote.includes(ai.name)) {
+              const prefix = `Prénom : ${ai.name}`;
+              state.descNote = state.descNote.startsWith("Prénom :") ? state.descNote.replace(/^Prénom : [^\n]*/, prefix) : (state.descNote ? `${prefix}\n${state.descNote}` : prefix);
+              descNoteInput.value = state.descNote;
+              render();
+            }
           };
         } else {
           const total = totalDisplay.textContent || "0,00 €";
           const waHref = whatsappLink.href || "#";
           body.innerHTML = `
             <div class="tn-ai-msg">
-              C'est prêt ! J'ai rempli ton calculateur sur la page :<br>
-              • <strong>Demande :</strong> ${ai.type}<br>
-              • <strong>Taille :</strong> ${ai.size}<br>
-              • <strong>Photos :</strong> ${state.inspoItems.length}<br>
-              • <strong>Total estimé :</strong> ${total}<br>
-              <small>Tarif indicatif, à confirmer sur WhatsApp.</small>
+              <strong>Récapitulatif indicatif</strong><br>
+              • Taille : ${state.size || "non précisée"}<br>
+              • Photos : ${state.inspoItems.length}<br>
+              • Total estimé : <strong>${total}</strong><br>
+              <small>Tarif final confirmé sur WhatsApp selon le modèle.</small>
             </div>
             ${photoBlockHtml()}
             <div class="tn-ai-choices">
@@ -1755,34 +2032,42 @@
             </div>`;
           bindPhotoInput();
           const goto = document.getElementById("ai-goto");
-          if (goto) goto.onclick = () => togglePanel(false);
+          if (goto) goto.onclick = () => panel.classList.remove("open");
         }
       }
 
-      function applyToSite() {
+      prevBtn.onclick = () => {
+        if (ai.stepIndex > 0) {
+          ai.stepIndex -= 1;
+          renderStep();
+        }
+      };
+      nextBtn.onclick = () => {
+        const queue = buildQueue();
+        if (ai.stepIndex < queue.length - 1 && isStepValid(queue[ai.stepIndex])) {
+          ai.stepIndex += 1;
+          renderStep();
+        }
+      };
+      openBtn.onclick = () => {
+        panel.classList.toggle("open");
+        if (panel.classList.contains("open")) renderStep();
+      };
+      closeBtn.onclick = () => panel.classList.remove("open");
+      restartBtn.onclick = () => {
         if (state.readonly) return;
-        state.size = ai.size;
-        if (ai.depose && ai.depose !== "none") state.options.add(ai.depose);
-        if (ai.date) {
-          state.rdvDate = ai.date;
-          rdvDateInput.value = ai.date;
-        }
-        if (ai.hour) {
-          state.rdvHour = ai.hour;
-          rdvHourSelect.value = ai.hour;
-          if (Number(ai.hour) >= 18) state.options.add("tarif_nuit");
-          else state.options.delete("tarif_nuit");
-        }
-        const note = [`Type : ${ai.type}`, ai.name ? `Prénom : ${ai.name}` : ""].filter(Boolean).join(" | ");
-        if (note && !state.descNote.includes(note)) {
-          state.descNote = state.descNote ? `${note}\n${state.descNote}` : note;
-          descNoteInput.value = state.descNote;
-        }
-        render();
-      }
+        ai.services.clear();
+        ai.freeText = "";
+        ai.appliedTextSummary = "";
+        ai.name = "";
+        ai.stepIndex = 0;
+        document.getElementById("reset-btn").click();
+        renderStep();
+      };
 
       window.addEventListener("tn-state-updated", () => {
-        if (panel.classList.contains("open") && ai.step === 4) {
+        const queue = buildQueue();
+        if (panel.classList.contains("open") && queue[ai.stepIndex] === "recap") {
           renderStep();
         }
       });
