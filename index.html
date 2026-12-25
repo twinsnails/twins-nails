@@ -318,7 +318,7 @@
       gap: 6px;
       margin-top: 6px;
     }
-    .options-grid.cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .options-grid.cols-4 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
     @media (min-width: 640px) {
       .options-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
@@ -711,7 +711,9 @@
         <button type="button" class="option-pill" data-size="M" data-price="35"><strong>M</strong><span>35 €</span></button>
         <button type="button" class="option-pill" data-size="L" data-price="40"><strong>L</strong><span>40 €</span></button>
         <button type="button" class="option-pill" data-size="XL" data-price="55"><strong>XL</strong><span>55 €</span></button>
+        <button type="button" class="option-pill" data-size="XXL" data-price="65"><strong>XXL</strong><span>65 €</span></button>
       </div>
+      <p class="help-note" style="margin-top:6px;">Si votre longueur est entre deux tailles, le tarif passe au palier supérieur.</p>
 
       <h3 id="gainage-section" class="scroll-section">Gainage &amp; Prestations complémentaires</h3>
       <div class="options-grid">
@@ -730,8 +732,8 @@
         <button type="button" class="option-pill" data-key="degrade" data-group="mains" data-price="3" data-price-large="1.5">
           <strong>Dégradé</strong><span id="price-degrade">+3 €</span>
         </button>
-        <button type="button" class="option-pill" data-key="chrome" data-group="mains" data-price="3" data-price-large="1.5">
-          <strong>Chrome</strong><span id="price-chrome">+3 €</span>
+        <button type="button" class="option-pill" data-key="chrome" data-group="mains" data-price="2" data-price-large="2">
+          <strong>Chrome</strong><span id="price-chrome">+2 € (ajoute French)</span>
         </button>
         <button type="button" class="option-pill" data-key="french" data-group="mains" data-price="5" data-price-large="3">
           <div class="option-pill-row"><div><strong>French</strong><span id="price-french">+5 €</span></div><img class="option-thumb" src="french.jpg" alt="French" /></div>
@@ -756,7 +758,7 @@
         </button>
       </div>
 
-      <h3>3. Niveaux combinés (ajustés automatiquement en M / L / XL)</h3>
+      <h3>3. Niveaux combinés (ajustés automatiquement en M / L / XL / XXL)</h3>
       <div class="options-grid">
         <button type="button" class="option-pill" data-key="niv1" data-group="mains" data-price="8" data-price-large="5">
           <div class="option-pill-row"><div><strong>Niveau 1</strong><span id="niv1-label">+8 € en S (Dégradé, Baby Boomer, Chrome)</span></div><img class="option-thumb" src="chrome.jpg" alt="Chrome" /></div>
@@ -975,7 +977,7 @@
 
       <h2 style="margin-top:12px;">Informations tarifaires</h2>
       <div class="info-box" style="margin-top:6px;">
-        <p><strong>Devis approximatif :</strong> tous les modèles ne sont pas inclus dans la base tarifaire (ni en S ni en M/L/XL). Le tarif final dépend de la complexité du modèle et est confirmé par Twins Nails sur WhatsApp ou message privé.</p>
+        <p><strong>Devis approximatif :</strong> tous les modèles ne sont pas inclus dans la base tarifaire (ni en S ni en M/L/XL/XXL). Le tarif final dépend de la complexité du modèle et est confirmé par Twins Nails sur WhatsApp ou message privé.</p>
       </div>
 
       <h2 style="margin-top:12px;">Fidélité, Parrainage &amp; Garantie</h2>
@@ -1113,6 +1115,9 @@
           state.options.delete(key);
         } else {
           state.options.add(key);
+          if (key === "chrome" && !state.options.has("french")) {
+            state.options.add("french");
+          }
           if (key === "tarif_nuit" && (!state.rdvHour || Number(state.rdvHour) < 18)) {
             state.rdvHour = "18";
             rdvHourSelect.value = "18";
@@ -1311,7 +1316,7 @@
         ? `\nSupplément nuit : ${nightInfo.label} (+${formatEur(nightInfo.amount)})`
         : "";
       const text = encodeURIComponent(
-        `Bonjour Twins Nails ! Voici mon devis approximatif :\n${summary}${slotLine}${nightLine}\n${hasDuo ? `Remise Duo Mains + Pieds (M/L/XL) : −${formatEur(DUO_DISCOUNT)}\n` : ""}Total estimé : ${formatEur(total)}\nNote : tous les modèles ne sont pas inclus, tarif final à confirmer avec vous.${state.colorNote ? `\nCouleurs : ${state.colorNote}` : ""}${state.descNote ? `\nDescription : ${state.descNote}` : ""}${photoLine}\nVoir le devis : ${shareUrl}`
+        `Bonjour Twins Nails ! Voici mon devis approximatif :\n${summary}${slotLine}${nightLine}\n${hasDuo ? `Remise Duo Mains + Pieds (M/L/XL/XXL) : −${formatEur(DUO_DISCOUNT)}\n` : ""}Total estimé : ${formatEur(total)}\nNote : tous les modèles ne sont pas inclus, tarif final à confirmer avec vous.${state.colorNote ? `\nCouleurs : ${state.colorNote}` : ""}${state.descNote ? `\nDescription : ${state.descNote}` : ""}${photoLine}\nVoir le devis : ${shareUrl}`
       );
       return WHATSAPP_NUMBER
         ? `https://wa.me/${WHATSAPP_NUMBER}?text=${text}`
@@ -1336,7 +1341,7 @@
     }
 
     function render() {
-      const isLarge = state.size === "M" || state.size === "L" || state.size === "XL";
+      const isLarge = state.size === "M" || state.size === "L" || state.size === "XL" || state.size === "XXL";
       const sizeBtn = state.size ? sizeButtons.find(b => b.dataset.size === state.size) : null;
       const basePrice = sizeBtn ? Number(sizeBtn.dataset.price || 0) : 0;
 
@@ -1348,7 +1353,9 @@
         const priceEl = document.getElementById(`price-${key}`);
         if (priceEl && btn.dataset.priceLarge !== undefined) {
           const val = isLarge ? Number(btn.dataset.priceLarge) : Number(btn.dataset.price);
-          priceEl.textContent = `+${val.toString().replace(".", ",")} €`;
+          priceEl.textContent = key === "chrome"
+            ? `+${val.toString().replace(".", ",")} € (ajoute French)`
+            : `+${val.toString().replace(".", ",")} €`;
         }
       });
 
@@ -1361,8 +1368,8 @@
 
       const niv1Label = document.getElementById("niv1-label");
       const niv2Label = document.getElementById("niv2-label");
-      if (niv1Label) niv1Label.textContent = isLarge ? "+5 € en M/L/XL (Dégradé, Baby Boomer, Chrome)" : "+8 € en S (Dégradé, Baby Boomer, Chrome)";
-      if (niv2Label) niv2Label.textContent = isLarge ? "+9 € en M/L/XL (French, Baby Boomer, Fleur 3D)" : "+12 € en S (French, Baby Boomer, Fleur 3D)";
+      if (niv1Label) niv1Label.textContent = isLarge ? "+5 € en M/L/XL/XXL (Dégradé, Baby Boomer, Chrome)" : "+8 € en S (Dégradé, Baby Boomer, Chrome)";
+      if (niv2Label) niv2Label.textContent = isLarge ? "+9 € en M/L/XL/XXL (French, Baby Boomer, Fleur 3D)" : "+12 € en S (French, Baby Boomer, Fleur 3D)";
 
       const lines = [];
       let hasMains = false;
@@ -1419,7 +1426,7 @@
         ? `<div class="recap-item night"><span>${nightInfo.label}</span><span>+${formatEur(nightInfo.amount)}</span></div>`
         : "";
       const duoHtml = hasDuo
-        ? `<div class="recap-item discount"><span>Remise Duo Mains + Pieds (M/L/XL)</span><span>−${formatEur(DUO_DISCOUNT)}</span></div>`
+        ? `<div class="recap-item discount"><span>Remise Duo Mains + Pieds (M/L/XL/XXL)</span><span>−${formatEur(DUO_DISCOUNT)}</span></div>`
         : "";
 
       recapList.innerHTML = (linesHtml || slotHtml || nightHtml)
