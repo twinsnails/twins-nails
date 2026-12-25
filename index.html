@@ -150,7 +150,8 @@
     body.readonly-mode #inspo-photo,
     body.readonly-mode #reset-btn,
     body.readonly-mode #rdv-date,
-    body.readonly-mode #rdv-hour {
+    body.readonly-mode #rdv-hour,
+    body.readonly-mode #tn-ai-open {
       pointer-events: none;
       opacity: 0.85;
     }
@@ -591,6 +592,118 @@
       line-height: 1.2;
     }
 
+    /* Assistant guidé Twins Nails */
+    .tn-ai-fab {
+      position: fixed;
+      right: 14px;
+      bottom: 84px;
+      z-index: 1000;
+      background: var(--bordeaux);
+      color: #fff;
+      border: 1.5px solid var(--gold);
+      border-radius: 999px;
+      padding: 9px 14px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(74, 35, 43, 0.25);
+      font-family: inherit;
+    }
+    .tn-ai-panel {
+      position: fixed;
+      right: 12px;
+      bottom: 132px;
+      z-index: 1001;
+      width: min(350px, calc(100vw - 24px));
+      max-height: 72vh;
+      background: var(--card);
+      border: 1.5px solid var(--rose-dark);
+      border-radius: 16px;
+      box-shadow: 0 10px 28px rgba(74, 35, 43, 0.22);
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .tn-ai-panel.open { display: flex; }
+    .tn-ai-head {
+      background: var(--bordeaux);
+      color: #fff;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 0.84rem;
+    }
+    .tn-ai-close {
+      background: transparent;
+      color: #fff;
+      border: none;
+      font-size: 1rem;
+      cursor: pointer;
+      font-weight: 700;
+    }
+    .tn-ai-body {
+      padding: 12px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .tn-ai-msg {
+      background: var(--accent-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 0.78rem;
+      color: var(--text);
+    }
+    .tn-ai-choices {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .tn-ai-btn {
+      background: #fff;
+      border: 1.5px solid var(--rose-dark);
+      color: var(--bordeaux);
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .tn-ai-btn:hover { background: var(--accent-bg); }
+    .tn-ai-btn.primary {
+      background: var(--bordeaux);
+      color: #fff;
+      border-color: var(--bordeaux);
+    }
+    .tn-ai-input, .tn-ai-select, .tn-ai-file {
+      width: 100%;
+      padding: 7px 10px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      background: #fff;
+    }
+    .tn-ai-file {
+      border-style: dashed;
+      border-color: var(--gold);
+      cursor: pointer;
+    }
+    .tn-ai-foot {
+      padding: 8px 12px;
+      border-top: 1px solid var(--border);
+      background: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+
     footer {
       text-align: center;
       color: var(--muted);
@@ -859,110 +972,821 @@
                 <option value="17">17h00</option>
               </optgroup>
               <optgroup label="Soirée / Tarif de nuit (18h – 00h)">
-                <option value="1
-                  /* Assistant guidé Twins Nails */
-.tn-ai-fab {
-  position: fixed;
-  right: 14px;
-  bottom: 84px;
-  z-index: 1000;
-  background: var(--bordeaux);
-  color: #fff;
-  border: 1.5px solid var(--gold);
-  border-radius: 999px;
-  padding: 9px 14px;
-  font-size: 0.78rem;
-  font-weight: 700;
-  cursor: pointer;
-  box-shadow: 0 4px 14px rgba(74, 35, 43, 0.25);
-  font-family: inherit;
-}
-.tn-ai-panel {
-  position: fixed;
-  right: 12px;
-  bottom: 132px;
-  z-index: 1001;
-  width: min(340px, calc(100vw - 24px));
-  max-height: 70vh;
-  background: var(--card);
-  border: 1.5px solid var(--rose-dark);
-  border-radius: 16px;
-  box-shadow: 0 10px 28px rgba(74, 35, 43, 0.22);
-  display: none;
-  flex-direction: column;
-  overflow: hidden;
-}
-.tn-ai-panel.open { display: flex; }
-.tn-ai-head {
-  background: var(--bordeaux);
-  color: #fff;
-  padding: 10px 12px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-weight: 700;
-  font-size: 0.84rem;
-}
-.tn-ai-close {
-  background: transparent;
-  color: #fff;
-  border: none;
-  font-size: 1rem;
-  cursor: pointer;
-  font-weight: 700;
-}
-.tn-ai-body {
-  padding: 12px;
-  overflow-y: auto;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-.tn-ai-msg {
-  background: var(--accent-bg);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 8px 10px;
-  font-size: 0.78rem;
-  color: var(--text);
-}
-.tn-ai-choices {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-.tn-ai-btn {
-  background: #fff;
-  border: 1.5px solid var(--rose-dark);
-  color: var(--bordeaux);
-  border-radius: 999px;
-  padding: 6px 11px;
-  font-size: 0.74rem;
-  font-weight: 700;
-  cursor: pointer;
-  font-family: inherit;
-}
-.tn-ai-btn:hover { background: var(--accent-bg); }
-.tn-ai-btn.primary {
-  background: var(--bordeaux);
-  color: #fff;
-  border-color: var(--bordeaux);
-}
-.tn-ai-input, .tn-ai-select {
-  width: 100%;
-  padding: 7px 10px;
-  border: 1.5px solid var(--border);
-  border-radius: 10px;
-  font-family: inherit;
-  font-size: 0.78rem;
-  background: #fff;
-}
-.tn-ai-foot {
-  padding: 8px 12px;
-  border-top: 1px solid var(--border);
-  background: #fff;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 6px;
-}
+                <option value="18">18h00 (+5 €)</option>
+                <option value="19">19h00 (+10 €)</option>
+                <option value="20">20h00 (+15 €)</option>
+                <option value="21">21h00 (+20 €)</option>
+                <option value="22">22h00 (+25 €)</option>
+                <option value="23">23h00 (+30 €)</option>
+                <option value="24">00h00 / minuit (+35 €)</option>
+              </optgroup>
+            </select>
+          </div>
+        </div>
+        <div class="schedule-note">
+          Tarif de nuit à partir de 18h : +5 € dès 18h, puis +5 € par heure jusqu'à minuit (18h : +5 € • 19h : +10 € • 20h : +15 € • 21h : +20 € • 22h : +25 € • 23h : +30 € • 00h : +35 €). Créneau à valider sur WhatsApp.
+        </div>
+      </div>
+
+      <div class="grid-auto" style="margin-bottom: 10px;">
+        <div class="file-input-wrap">
+          <input type="file" id="inspo-photo" accept="image/*" multiple />
+          <p class="help-note">3 photos maximum. Les liens ImgBB sont repris dans le devis et dans WhatsApp.</p>
+          <div id="inspo-status" class="status-note"></div>
+          <div id="inspo-preview" class="inspo-grid"></div>
+        </div>
+        <div>
+          <label for="color-note" class="status-note" style="display:block;margin-bottom:4px;">Couleur souhaitée</label>
+          <input type="text" id="color-note" class="text-input" placeholder="Couleur souhaitée (ex. : nude rosé, bordeaux, blanc)" />
+          <label for="desc-note" class="status-note" style="display:block;margin-top:8px;">Description &amp; détails</label>
+          <textarea id="desc-note" class="textarea-input" placeholder="Décrivez votre modèle, forme, longueur, mélange des 3 inspirations..."></textarea>
+        </div>
+      </div>
+
+      <div class="recap-box">
+        <div class="recap-header">
+          <strong>Votre récapitulatif</strong>
+          <button type="button" class="btn-reset" id="reset-btn">Tout réinitialiser</button>
+        </div>
+        <div id="recap-list"></div>
+        <div class="recap-footer">
+          <div class="total-block">
+            <span>Total estimé</span>
+            <strong id="total-display">0,00 €</strong>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="btn-secondary" id="copy-link-btn">Copier le lien</button>
+            <a href="#" target="_blank" rel="noopener" class="btn-primary" id="whatsapp-link">Envoyer mon devis sur WhatsApp</a>
+          </div>
+        </div>
+        <div class="status-note" id="copy-status"></div>
+      </div>
+    </section>
+
+    <section id="comment-ca-marche" class="card scroll-section">
+      <details class="guide-details" id="guide-details">
+        <summary class="guide-summary">
+          <span>Comment ça marche ?</span>
+          <span class="guide-chevron" aria-hidden="true">▾</span>
+        </summary>
+        <div class="guide-body">
+          <p class="sub">Composez votre rendez-vous à votre rythme et visualisez votre estimation avant d'envoyer votre demande.</p>
+          <div class="guide-list">
+            <div class="guide-step">
+              <strong>1. Taille &amp; designs</strong>
+              Sélectionnez une taille uniquement si besoin (cliquez à nouveau pour décocher), puis ajoutez vos envies (vernis couleur unie, dégradé, chrome, French, effet léopard, zèbre, relief ou fleur 3D).
+            </div>
+            <div class="guide-step">
+              <strong>2. Prestations &amp; pieds</strong>
+              Ajoutez vos prestations complémentaires (vernis sur ongles naturels, gainage, remplissage, pédicure, soin des pieds ou dépose).
+            </div>
+            <div class="guide-step">
+              <strong>3. Date, heure &amp; nuit (8h–00h)</strong>
+              Choisissez votre créneau du lundi au dimanche entre 8h et minuit. À partir de 18h, le supplément nuit (+5 € dès 18h, puis +5 € / heure) s'ajoute automatiquement.
+            </div>
+            <div class="guide-step">
+              <strong>4. Validation WhatsApp</strong>
+              Ajoutez jusqu'à 3 photos d'inspiration, votre couleur et envoyez la demande sur WhatsApp pour validation définitive du créneau.
+            </div>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <section id="infos" class="card scroll-section">
+      <h2>Comment réserver ?</h2>
+      <div class="grid-auto">
+        <div class="info-box">
+          <h3>Contacts</h3>
+          <ul>
+            <li>Instagram : <strong>@_twiins_nails</strong></li>
+            <li>Snapchat : <strong>twiins_nails</strong></li>
+            <li>WhatsApp / SMS : <strong>+33 (0) 7 44 50 81 36</strong></li>
+          </ul>
+          <p class="help-note">Précisez la prestation, la date, l'heure et vos photos d'inspiration.</p>
+        </div>
+        <div class="info-box">
+          <h3>Acompte &amp; Wero</h3>
+          <p><strong>15 € mains / 10 € pieds</strong> pour valider le rendez-vous.</p>
+          <div class="qr-box">
+            <strong>QR Code Wero • +33 7 44 50 81 36</strong>
+            <img src="wero.jpg" alt="QR Code Wero" />
+          </div>
+          <div class="localisation-box">
+            <strong>Localisation :</strong> Pierrefitte-sur-Seine (93) — envoyée après validation de l'acompte.
+          </div>
+        </div>
+        <div class="info-box">
+          <h3>Règles &amp; Accueil</h3>
+          <ul>
+            <li><strong>Retard :</strong> 10 min max. Au-delà, vous avez le choix entre une majoration de 5 € ou annuler le rendez-vous.</li>
+            <li><strong>Annulation sans prévenir = personne blacklistée.</strong></li>
+            <li><strong>Accompagnante :</strong> votre accompagnante est la bienvenue, même sans prévenir.</li>
+            <li><strong>Horaires :</strong> lundi au dimanche, 8h à minuit (tarif de nuit dès 18h : +5 € / heure).</li>
+            <li><strong>Animaux :</strong> non acceptés.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h2 style="margin-top:12px;">Informations tarifaires</h2>
+      <div class="info-box" style="margin-top:6px;">
+        <p><strong>Devis approximatif :</strong> tous les modèles ne sont pas inclus dans la base tarifaire (ni en S ni en M/L/XL/XXL). Le tarif final dépend de la complexité du modèle et est confirmé par Twins Nails sur WhatsApp ou message privé.</p>
+      </div>
+
+      <h2 style="margin-top:12px;">Fidélité, Parrainage &amp; Garantie</h2>
+      <div class="grid-auto">
+        <div class="info-box">
+          <h3>Fidélité</h3>
+          <p>Dès <strong>3 prestations réalisées</strong> (dont au moins un soin des pieds), le <strong>4ᵉ rendez-vous inclut un soin des pieds offert</strong> avec vernis au choix.</p>
+        </div>
+        <div class="info-box">
+          <h3>Parrainage</h3>
+          <p>Chaque filleul bénéficie de <strong>−5 % ou −5 €</strong>. Dès la 4ᵉ personne envoyée : <strong>−10 % ou −7 €</strong> sur la prestation.</p>
+        </div>
+        <div class="info-box">
+          <h3>Garantie 3 semaines</h3>
+          <p>Si une pose saute avant 3 semaines, revenez : <strong>elle est refaite gratuitement</strong>.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="sticky-wa-bar">
+    <div class="sticky-wa-inner">
+      <div class="sticky-total">
+        <small>Total estimé</small>
+        <strong id="sticky-total-val">0,00 €</strong>
+        <span class="sticky-duo" id="sticky-duo-note"></span>
+      </div>
+      <a href="#" target="_blank" rel="noopener" class="btn-wa-fixed" id="sticky-wa-btn">Envoyer votre devis par WhatsApp</a>
+    </div>
+  </div>
+
+  <!-- Assistant guidé Twins Nails -->
+  <button type="button" class="tn-ai-fab" id="tn-ai-open">Assistant devis ✨</button>
+
+  <div class="tn-ai-panel" id="tn-ai-panel" aria-label="Assistant de devis Twins Nails">
+    <div class="tn-ai-head">
+      <span>Assistant Twins Nails</span>
+      <button type="button" class="tn-ai-close" id="tn-ai-close" aria-label="Fermer">✕</button>
+    </div>
+    <div class="tn-ai-body" id="tn-ai-body"></div>
+    <div class="tn-ai-foot">
+      <button type="button" class="btn-reset" id="tn-ai-restart">Recommencer</button>
+      <span style="font-size:0.68rem;color:var(--muted);">Estimation indicative</span>
+    </div>
+  </div>
+
+  <footer>
+    Twins Nails • WhatsApp : +33 7 44 50 81 36 • @_twiins_nails • Snapchat : twiins_nails • <a href="#top">Haut de page</a>
+  </footer>
+
+  <script>
+    const WHATSAPP_NUMBER = "33744508136";
+    const IMGBB_API_KEY = "4d47f02fd39d0bb0a5a16ab462b999c6";
+    const DUO_DISCOUNT = 3;
+
+    const COUNTER_DEFS = [
+      { key: "cnt_strass_gros", label: "Gros strass", price: 1 },
+      { key: "cnt_fleur_3d", label: "Fleur 3D", price: 2 },
+      { key: "cnt_charm", label: "Charm / Bijou", price: 1.5 },
+      { key: "cnt_ongle_casse", label: "Réparation ongle", price: 0 }
+    ];
+
+    const state = {
+      size: null,
+      options: new Set(),
+      counters: {},
+      colorNote: "",
+      descNote: "",
+      rdvDate: "",
+      rdvHour: "",
+      inspoItems: [],
+      readonly: false
+    };
+
+    const sizeButtons = [...document.querySelectorAll("#size-options .option-pill")];
+    const optionButtons = [...document.querySelectorAll(".option-pill[data-key]")];
+    const countersContainer = document.getElementById("counters-container");
+    const recapList = document.getElementById("recap-list");
+    const totalDisplay = document.getElementById("total-display");
+    const stickyTotalVal = document.getElementById("sticky-total-val");
+    const stickyDuoNote = document.getElementById("sticky-duo-note");
+    const whatsappLink = document.getElementById("whatsapp-link");
+    const stickyWaBtn = document.getElementById("sticky-wa-btn");
+    const copyLinkBtn = document.getElementById("copy-link-btn");
+    const copyStatus = document.getElementById("copy-status");
+    const colorNoteInput = document.getElementById("color-note");
+    const descNoteInput = document.getElementById("desc-note");
+    const rdvDateInput = document.getElementById("rdv-date");
+    const rdvDayLabel = document.getElementById("rdv-day-label");
+    const rdvHourSelect = document.getElementById("rdv-hour");
+    const inspoInput = document.getElementById("inspo-photo");
+    const inspoStatus = document.getElementById("inspo-status");
+    const inspoPreview = document.getElementById("inspo-preview");
+    const guideDetails = document.getElementById("guide-details");
+
+    const shortUrlCache = new Map();
+    let latestShareUrl = "";
+
+    document.getElementById("menu-toggle").addEventListener("click", () => {
+      document.getElementById("drawer").classList.toggle("open");
+    });
+
+    document.querySelectorAll('a[href="#comment-ca-marche"]').forEach(link => {
+      link.addEventListener("click", () => {
+        if (guideDetails) guideDetails.open = true;
+      });
+    });
+
+    COUNTER_DEFS.forEach(def => {
+      state.counters[def.key] = 0;
+      const box = document.createElement("div");
+      box.className = "counter-box";
+      box.innerHTML = `
+        <div class="counter-label">
+          <strong>${def.label}</strong>
+          <span>${def.price.toFixed(2).replace(".", ",")} € /p</span>
+        </div>
+        <div class="counter-controls">
+          <button type="button" data-dec="${def.key}">−</button>
+          <span id="cnt-val-${def.key}">0</span>
+          <button type="button" data-inc="${def.key}">+</button>
+        </div>
+      `;
+      countersContainer.appendChild(box);
+    });
+
+    countersContainer.addEventListener("click", e => {
+      if (state.readonly) return;
+      const inc = e.target.dataset.inc;
+      const dec = e.target.dataset.dec;
+      if (inc) state.counters[inc] = (state.counters[inc] || 0) + 1;
+      if (dec) state.counters[dec] = Math.max(0, (state.counters[dec] || 0) - 1);
+      render();
+    });
+
+    sizeButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        if (state.readonly) return;
+        const clicked = btn.dataset.size;
+        state.size = state.size === clicked ? null : clicked;
+        render();
+      });
+    });
+
+    optionButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        if (state.readonly) return;
+        const key = btn.dataset.key;
+        if (state.options.has(key)) {
+          state.options.delete(key);
+        } else {
+          state.options.add(key);
+          if (key === "chrome" && !state.options.has("french")) {
+            state.options.add("french");
+          }
+          if (key === "tarif_nuit" && (!state.rdvHour || Number(state.rdvHour) < 18)) {
+            state.rdvHour = "18";
+            rdvHourSelect.value = "18";
+          }
+        }
+        render();
+      });
+    });
+
+    colorNoteInput.addEventListener("input", () => {
+      state.colorNote = colorNoteInput.value.trim();
+      render();
+    });
+
+    descNoteInput.addEventListener("input", () => {
+      state.descNote = descNoteInput.value.trim();
+      render();
+    });
+
+    rdvDateInput.addEventListener("change", () => {
+      if (state.readonly) return;
+      state.rdvDate = rdvDateInput.value;
+      render();
+    });
+
+    rdvHourSelect.addEventListener("change", () => {
+      if (state.readonly) return;
+      state.rdvHour = rdvHourSelect.value;
+      if (state.rdvHour && Number(state.rdvHour) >= 18) {
+        state.options.add("tarif_nuit");
+      } else if (state.rdvHour && Number(state.rdvHour) < 18) {
+        state.options.delete("tarif_nuit");
+      }
+      render();
+    });
+
+    function formatDateFr(isoDate) {
+      if (!isoDate) return "";
+      const [y, m, d] = isoDate.split("-").map(Number);
+      if (!y || !m || !d) return isoDate;
+      const dt = new Date(y, m - 1, d);
+      return dt.toLocaleDateString("fr-FR", {
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+      });
+    }
+
+    function formatHourLabel(hourVal) {
+      const h = Number(hourVal);
+      if (!h) return "";
+      return h === 24 ? "00h00 (minuit)" : `${String(h).padStart(2, "0")}h00`;
+    }
+
+    function getNightSupplement(hourVal) {
+      const h = Number(hourVal);
+      if (!h || h < 18) return 0;
+      const clamped = Math.min(24, h);
+      return 5 + (clamped - 18) * 5;
+    }
+
+    function renderInspoPreview() {
+      inspoPreview.innerHTML = state.inspoItems.map((item, idx) => {
+        const src = item.hostedUrl || item.localUrl || "";
+        const linkHtml = item.hostedUrl
+          ? `<a href="${item.hostedUrl}" target="_blank" rel="noopener">Lien photo ${idx + 1}</a>`
+          : `<span>Photo ${idx + 1}</span>`;
+        return `<div class="inspo-card">${src ? `<img src="${src}" alt="Inspiration ${idx + 1}" />` : ""}${linkHtml}</div>`;
+      }).join("");
+      window.dispatchEvent(new CustomEvent("tn-inspo-updated"));
+    }
+
+    async function uploadInspoFiles(fileList) {
+      if (state.readonly) return;
+      const files = [...(fileList || [])].slice(0, 3);
+      if (!files.length) {
+        state.inspoItems = [];
+        inspoStatus.textContent = "";
+        inspoStatus.classList.remove("err");
+        renderInspoPreview();
+        return render();
+      }
+
+      inspoStatus.textContent = `Envoi de ${files.length} photo(s) vers ImgBB...`;
+      inspoStatus.classList.remove("err");
+      window.dispatchEvent(new CustomEvent("tn-inspo-updated"));
+
+      const items = [];
+      let errors = [];
+
+      for (const file of files) {
+        const localUrl = URL.createObjectURL(file);
+        let hostedUrl = "";
+        try {
+          const fd = new FormData();
+          fd.append("image", file);
+          const res = await fetch(`https://api.imgbb.com/1/upload?key=${IMGBB_API_KEY}`, { method: "POST", body: fd });
+          const data = await res.json();
+          if (res.ok && data && data.success && data.data && data.data.url) {
+            hostedUrl = data.data.url;
+          } else {
+            errors.push((data && data.error && data.error.message) || `HTTP ${res.status}`);
+          }
+        } catch (_) {
+          errors.push("Erreur réseau");
+        }
+        items.push({ name: file.name, localUrl, hostedUrl });
+      }
+
+      state.inspoItems = items;
+      renderInspoPreview();
+
+      if (!errors.length) {
+        inspoStatus.textContent = `${items.length} photo(s) enregistrée(s) sur ImgBB.`;
+        inspoStatus.classList.remove("err");
+      } else {
+        inspoStatus.textContent = `ImgBB : ${errors.join(" / ")}`;
+        inspoStatus.classList.add("err");
+      }
+      render();
+    }
+
+    inspoInput.addEventListener("change", e => uploadInspoFiles(e.target.files));
+
+    document.getElementById("reset-btn").addEventListener("click", () => {
+      if (state.readonly) return;
+      state.size = null;
+      state.options.clear();
+      COUNTER_DEFS.forEach(d => { state.counters[d.key] = 0; });
+      state.colorNote = "";
+      state.descNote = "";
+      state.rdvDate = "";
+      state.rdvHour = "";
+      state.inspoItems = [];
+      colorNoteInput.value = "";
+      descNoteInput.value = "";
+      rdvDateInput.value = "";
+      rdvHourSelect.value = "";
+      inspoInput.value = "";
+      inspoStatus.textContent = "";
+      inspoStatus.classList.remove("err");
+      renderInspoPreview();
+      render();
+    });
+
+    function formatEur(n) {
+      return `${n.toFixed(2).replace(".", ",")} €`;
+    }
+
+    function encodeState() {
+      const payload = {
+        sz: state.size,
+        op: [...state.options],
+        ct: state.counters,
+        cn: state.colorNote,
+        dn: state.descNote,
+        rd: state.rdvDate,
+        rh: state.rdvHour,
+        phs: state.inspoItems.map(i => i.hostedUrl).filter(Boolean)
+      };
+      return btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
+    }
+
+    function getShareUrl() {
+      const url = new URL(window.location.href);
+      url.searchParams.set("s", encodeState());
+      return url.toString();
+    }
+
+    async function getShortUrl(longUrl) {
+      if (shortUrlCache.has(longUrl)) return shortUrlCache.get(longUrl);
+      try {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 3500);
+        const res = await fetch(
+          `https://tinyurl.com/api-create.php?url=${encodeURIComponent(longUrl)}`,
+          { signal: controller.signal }
+        );
+        clearTimeout(timer);
+        if (res.ok) {
+          const short = (await res.text()).trim();
+          if (short.startsWith("https://")) {
+            shortUrlCache.set(longUrl, short);
+            return short;
+          }
+        }
+      } catch (_) {}
+      return longUrl;
+    }
+
+    function buildWhatsAppHref(shareUrl, total, hasDuo, nightInfo, slotText, lines) {
+      const summary = lines.map(l => `• ${l.label} (${formatEur(l.price)})`).join("\n");
+      const hostedLinks = state.inspoItems.map(i => i.hostedUrl).filter(Boolean);
+      const photoLine = hostedLinks.length
+        ? `\nPhotos d'inspiration :\n${hostedLinks.map((u, i) => `${i + 1}. ${u}`).join("\n")}`
+        : "";
+      const slotLine = slotText ? `\nCréneau souhaité (à valider) : ${slotText}` : "";
+      const nightLine = nightInfo
+        ? `\nSupplément nuit : ${nightInfo.label} (+${formatEur(nightInfo.amount)})`
+        : "";
+      const text = encodeURIComponent(
+        `Bonjour Twins Nails ! Voici mon devis approximatif :\n${summary}${slotLine}${nightLine}\n${hasDuo ? `Remise Duo Mains + Pieds (M/L/XL/XXL) : −${formatEur(DUO_DISCOUNT)}\n` : ""}Total estimé : ${formatEur(total)}\nNote : tous les modèles ne sont pas inclus, tarif final à confirmer avec vous.${state.colorNote ? `\nCouleurs : ${state.colorNote}` : ""}${state.descNote ? `\nDescription : ${state.descNote}` : ""}${photoLine}\nVoir le devis : ${shareUrl}`
+      );
+      return WHATSAPP_NUMBER
+        ? `https://wa.me/${WHATSAPP_NUMBER}?text=${text}`
+        : `https://wa.me/?text=${text}`;
+    }
+
+    function updateLinks(total, hasDuo, nightInfo, slotText, lines) {
+      const fullUrl = getShareUrl();
+      latestShareUrl = fullUrl;
+      const initialHref = buildWhatsAppHref(fullUrl, total, hasDuo, nightInfo, slotText, lines);
+      whatsappLink.href = initialHref;
+      stickyWaBtn.href = initialHref;
+
+      getShortUrl(fullUrl).then(shortUrl => {
+        if (shortUrl !== fullUrl && getShareUrl() === fullUrl) {
+          latestShareUrl = shortUrl;
+          const shortHref = buildWhatsAppHref(shortUrl, total, hasDuo, nightInfo, slotText, lines);
+          whatsappLink.href = shortHref;
+          stickyWaBtn.href = shortHref;
+        }
+      });
+    }
+
+    function render() {
+      const isLarge = state.size === "M" || state.size === "L" || state.size === "XL" || state.size === "XXL";
+      const sizeBtn = state.size ? sizeButtons.find(b => b.dataset.size === state.size) : null;
+      const basePrice = sizeBtn ? Number(sizeBtn.dataset.price || 0) : 0;
+
+      sizeButtons.forEach(b => b.classList.toggle("active", state.size === b.dataset.size));
+
+      optionButtons.forEach(btn => {
+        const key = btn.dataset.key;
+        btn.classList.toggle("active", state.options.has(key));
+        const priceEl = document.getElementById(`price-${key}`);
+        if (priceEl && btn.dataset.priceLarge !== undefined) {
+          const val = isLarge ? Number(btn.dataset.priceLarge) : Number(btn.dataset.price);
+          priceEl.textContent = key === "chrome"
+            ? `+${val.toString().replace(".", ",")} € (ajoute French)`
+            : `+${val.toString().replace(".", ",")} €`;
+        }
+      });
+
+      const dateText = formatDateFr(state.rdvDate);
+      rdvDayLabel.textContent = dateText ? `Jour sélectionné : ${dateText}` : "";
+      rdvHourSelect.value = state.rdvHour || "";
+
+      const hourText = formatHourLabel(state.rdvHour);
+      const slotText = [dateText, hourText].filter(Boolean).join(" à ");
+
+      const niv1Label = document.getElementById("niv1-label");
+      const niv2Label = document.getElementById("niv2-label");
+      if (niv1Label) niv1Label.textContent = isLarge ? "+5 € en M/L/XL/XXL (Dégradé, Baby Boomer, Chrome)" : "+8 € en S (Dégradé, Baby Boomer, Chrome)";
+      if (niv2Label) niv2Label.textContent = isLarge ? "+9 € en M/L/XL/XXL (French, Baby Boomer, Fleur 3D)" : "+12 € en S (French, Baby Boomer, Fleur 3D)";
+
+      const lines = [];
+      let hasMains = false;
+      let hasPieds = false;
+
+      if (state.size) {
+        lines.push({ label: `Manucure ${state.size}`, price: basePrice });
+        hasMains = true;
+      }
+
+      optionButtons.forEach(btn => {
+        const key = btn.dataset.key;
+        if (!state.options.has(key) || key === "tarif_nuit") return;
+        const group = btn.dataset.group;
+        if (group === "pieds") hasPieds = true;
+        if (group === "mains") hasMains = true;
+        const val = isLarge && btn.dataset.priceLarge !== undefined
+          ? Number(btn.dataset.priceLarge)
+          : Number(btn.dataset.price || 0);
+        const title = btn.querySelector("strong")?.textContent || key;
+        lines.push({ label: title, price: val });
+      });
+
+      COUNTER_DEFS.forEach(def => {
+        const qty = state.counters[def.key] || 0;
+        const valEl = document.getElementById(`cnt-val-${def.key}`);
+        if (valEl) valEl.textContent = String(qty);
+        if (qty > 0) {
+          lines.push({ label: `${def.label} ×${qty}`, price: qty * def.price });
+        }
+      });
+
+      let total = lines.reduce((acc, item) => acc + item.price, 0);
+      const hasDuo = isLarge && hasMains && hasPieds;
+      if (hasDuo) total = Math.max(0, total - DUO_DISCOUNT);
+
+      let nightInfo = null;
+      const nightAmount = getNightSupplement(state.rdvHour);
+      if (nightAmount > 0) {
+        nightInfo = { label: `Supplément nuit (${hourText})`, amount: nightAmount };
+        total += nightAmount;
+      } else if (state.options.has("tarif_nuit")) {
+        nightInfo = { label: "Supplément nuit (18h00)", amount: 5 };
+        total += 5;
+      }
+
+      const linesHtml = lines
+        .map(item => `<div class="recap-item"><span>${item.label}</span><span>${formatEur(item.price)}</span></div>`)
+        .join("");
+      const slotHtml = slotText
+        ? `<div class="recap-item"><span>Créneau demandé</span><span>${slotText}</span></div>`
+        : "";
+      const nightHtml = nightInfo
+        ? `<div class="recap-item night"><span>${nightInfo.label}</span><span>+${formatEur(nightInfo.amount)}</span></div>`
+        : "";
+      const duoHtml = hasDuo
+        ? `<div class="recap-item discount"><span>Remise Duo Mains + Pieds (M/L/XL/XXL)</span><span>−${formatEur(DUO_DISCOUNT)}</span></div>`
+        : "";
+
+      recapList.innerHTML = (linesHtml || slotHtml || nightHtml)
+        ? `${linesHtml}${slotHtml}${nightHtml}${duoHtml}`
+        : `<div class="recap-item"><span>Aucune prestation sélectionnée</span><span>0,00 €</span></div>`;
+
+      const formatted = formatEur(total);
+      totalDisplay.textContent = formatted;
+      stickyTotalVal.textContent = formatted;
+      stickyDuoNote.textContent = hasDuo ? `Duo −${formatEur(DUO_DISCOUNT)} appliqué` : "";
+
+      updateLinks(total, hasDuo, nightInfo, slotText, lines);
+      window.dispatchEvent(new CustomEvent("tn-state-updated"));
+    }
+
+    copyLinkBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(latestShareUrl || getShareUrl());
+        copyStatus.textContent = "Lien copié !";
+        setTimeout(() => { copyStatus.textContent = ""; }, 1800);
+      } catch (_) {
+        copyStatus.textContent = "Copie impossible sur ce navigateur.";
+      }
+    });
+
+    try {
+      const s = new URLSearchParams(window.location.search).get("s");
+      if (s) {
+        const parsed = JSON.parse(decodeURIComponent(escape(atob(s))));
+        state.size = parsed.sz || null;
+        if (Array.isArray(parsed.op)) state.options = new Set(parsed.op);
+        if (parsed.ct && typeof parsed.ct === "object") state.counters = { ...state.counters, ...parsed.ct };
+        if (parsed.cn) { state.colorNote = parsed.cn; colorNoteInput.value = parsed.cn; }
+        if (parsed.dn) { state.descNote = parsed.dn; descNoteInput.value = parsed.dn; }
+        if (parsed.rd) { state.rdvDate = parsed.rd; rdvDateInput.value = parsed.rd; }
+        if (parsed.rh) { state.rdvHour = String(parsed.rh); rdvHourSelect.value = state.rdvHour; }
+        const urls = Array.isArray(parsed.phs) ? parsed.phs : (parsed.ph ? [parsed.ph] : []);
+        if (urls.length) {
+          state.inspoItems = urls.slice(0, 3).map((u, i) => ({ name: `photo-${i + 1}`, localUrl: "", hostedUrl: u }));
+          inspoStatus.textContent = `${state.inspoItems.length} photo(s) envoyée(s) par la cliente :`;
+          renderInspoPreview();
+        }
+        state.readonly = true;
+        document.body.classList.add("readonly-mode");
+      }
+    } catch (_) {}
+
+    render();
+
+    // Assistant guidé Twins Nails (avec envoi direct des photos)
+    (() => {
+      const openBtn = document.getElementById("tn-ai-open");
+      const closeBtn = document.getElementById("tn-ai-close");
+      const panel = document.getElementById("tn-ai-panel");
+      const body = document.getElementById("tn-ai-body");
+      const restartBtn = document.getElementById("tn-ai-restart");
+
+      const ai = {
+        step: 0,
+        type: "",
+        size: null,
+        depose: "",
+        date: "",
+        hour: "",
+        name: ""
+      };
+
+      function togglePanel(show) {
+        panel.classList.toggle("open", show);
+        if (show && !body.innerHTML.trim()) renderStep();
+      }
+
+      openBtn.addEventListener("click", () => togglePanel(!panel.classList.contains("open")));
+      closeBtn.addEventListener("click", () => togglePanel(false));
+      restartBtn.addEventListener("click", () => {
+        Object.assign(ai, { step: 0, type: "", size: null, depose: "", date: "", hour: "", name: "" });
+        renderStep();
+      });
+
+      function photoBlockHtml() {
+        const count = state.inspoItems.length;
+        const statusText = inspoStatus.textContent || (count ? `${count} photo(s) ajoutée(s).` : "3 photos max (ImgBB).");
+        const thumbs = state.inspoItems.map((it, idx) => {
+          const src = it.hostedUrl || it.localUrl || "";
+          return src ? `<img src="${src}" alt="Photo ${idx + 1}" style="width:48px;height:48px;object-fit:cover;border-radius:6px;border:1px solid var(--border);" />` : "";
+        }).join("");
+        return `
+          <div style="background:#fff;border:1px solid var(--border);border-radius:10px;padding:8px;">
+            <div style="font-size:0.73rem;font-weight:700;color:var(--bordeaux);margin-bottom:4px;">Envoyer une photo d'inspiration</div>
+            <input type="file" id="ai-photo-input" class="tn-ai-file" accept="image/*" multiple />
+            <div style="font-size:0.69rem;color:var(--muted);margin-top:4px;">${statusText}</div>
+            ${thumbs ? `<div style="display:flex;gap:6px;margin-top:6px;">${thumbs}</div>` : ""}
+          </div>`;
+      }
+
+      function bindPhotoInput() {
+        const inp = document.getElementById("ai-photo-input");
+        if (!inp) return;
+        inp.addEventListener("change", async e => {
+          await uploadInspoFiles(e.target.files);
+          renderStep();
+        });
+      }
+
+      function renderStep() {
+        if (ai.step === 0) {
+          body.innerHTML = `
+            <div class="tn-ai-msg">Coucou ! Tu as une photo d'inspiration, tu veux du freestyle, ou tu veux juste prendre rendez-vous ?</div>
+            ${photoBlockHtml()}
+            <div class="tn-ai-choices">
+              <button class="tn-ai-btn" data-type="Photo d'inspiration">Photo d'inspiration</button>
+              <button class="tn-ai-btn" data-type="Freestyle">Freestyle</button>
+              <button class="tn-ai-btn" data-type="RDV simple">RDV simple</button>
+            </div>`;
+          bindPhotoInput();
+          body.querySelectorAll("[data-type]").forEach(b => b.onclick = () => {
+            ai.type = b.dataset.type;
+            ai.step = 1;
+            renderStep();
+          });
+        } else if (ai.step === 1) {
+          body.innerHTML = `
+            <div class="tn-ai-msg">Quelle longueur tu vises ?<br><small>Si c'est entre deux tailles, on compte au palier supérieur.</small></div>
+            <div class="tn-ai-choices">
+              <button class="tn-ai-btn" data-sz="S">S (25 €)</button>
+              <button class="tn-ai-btn" data-sz="M">M (35 €)</button>
+              <button class="tn-ai-btn" data-sz="L">L (40 €)</button>
+              <button class="tn-ai-btn" data-sz="XL">XL (55 €)</button>
+              <button class="tn-ai-btn" data-sz="XXL">XXL (65 €)</button>
+            </div>`;
+          body.querySelectorAll("[data-sz]").forEach(b => b.onclick = () => {
+            ai.size = b.dataset.sz;
+            ai.step = 2;
+            renderStep();
+          });
+        } else if (ai.step === 2) {
+          body.innerHTML = `
+            <div class="tn-ai-msg">As-tu une dépose à faire avant la pose ?</div>
+            <div class="tn-ai-choices">
+              <button class="tn-ai-btn" data-dep="none">Non</button>
+              <button class="tn-ai-btn" data-dep="depose_mains_gel">Dépose gel (15 €)</button>
+              <button class="tn-ai-btn" data-dep="depose_mains_acrylique">Dépose acrylique (20 €)</button>
+              <button class="tn-ai-btn" data-dep="depose_vernis">Dépose vernis (10 €)</button>
+            </div>`;
+          body.querySelectorAll("[data-dep]").forEach(b => b.onclick = () => {
+            ai.depose = b.dataset.dep;
+            ai.step = 3;
+            renderStep();
+          });
+        } else if (ai.step === 3) {
+          body.innerHTML = `
+            <div class="tn-ai-msg">Quel jour et à quelle heure ?<br><small>Dès 18h : tarif de nuit (+5 € / heure jusqu'à minuit).</small></div>
+            <input type="date" id="ai-date" class="tn-ai-input" value="${ai.date}" />
+            <select id="ai-hour" class="tn-ai-select">
+              <option value="">-- Heure --</option>
+              <option value="8">08h00</option><option value="9">09h00</option>
+              <option value="10">10h00</option><option value="11">11h00</option>
+              <option value="12">12h00</option><option value="13">13h00</option>
+              <option value="14">14h00</option><option value="15">15h00</option>
+              <option value="16">16h00</option><option value="17">17h00</option>
+              <option value="18">18h00 (+5 €)</option><option value="19">19h00 (+10 €)</option>
+              <option value="20">20h00 (+15 €)</option><option value="21">21h00 (+20 €)</option>
+              <option value="22">22h00 (+25 €)</option><option value="23">23h00 (+30 €)</option>
+              <option value="24">00h00 (+35 €)</option>
+            </select>
+            <input type="text" id="ai-name" class="tn-ai-input" placeholder="Ton prénom (optionnel)" value="${ai.name}" />
+            ${photoBlockHtml()}
+            <button class="tn-ai-btn primary" id="ai-apply">Voir mon devis</button>`;
+          bindPhotoInput();
+          document.getElementById("ai-apply").onclick = () => {
+            ai.date = document.getElementById("ai-date").value;
+            ai.hour = document.getElementById("ai-hour").value;
+            ai.name = document.getElementById("ai-name").value.trim();
+            applyToSite();
+            ai.step = 4;
+            renderStep();
+          };
+        } else {
+          const total = totalDisplay.textContent || "0,00 €";
+          const waHref = whatsappLink.href || "#";
+          body.innerHTML = `
+            <div class="tn-ai-msg">
+              C'est prêt ! J'ai rempli ton calculateur sur la page :<br>
+              • <strong>Demande :</strong> ${ai.type}<br>
+              • <strong>Taille :</strong> ${ai.size}<br>
+              • <strong>Photos :</strong> ${state.inspoItems.length}<br>
+              • <strong>Total estimé :</strong> ${total}<br>
+              <small>Tarif indicatif, à confirmer sur WhatsApp.</small>
+            </div>
+            ${photoBlockHtml()}
+            <div class="tn-ai-choices">
+              <a href="${waHref}" target="_blank" rel="noopener" class="tn-ai-btn primary" style="text-decoration:none;">Envoyer sur WhatsApp</a>
+              <a href="#reserver" class="tn-ai-btn" style="text-decoration:none;" id="ai-goto">Voir le récap</a>
+            </div>`;
+          bindPhotoInput();
+          const goto = document.getElementById("ai-goto");
+          if (goto) goto.onclick = () => togglePanel(false);
+        }
+      }
+
+      function applyToSite() {
+        if (state.readonly) return;
+        state.size = ai.size;
+        if (ai.depose && ai.depose !== "none") state.options.add(ai.depose);
+        if (ai.date) {
+          state.rdvDate = ai.date;
+          rdvDateInput.value = ai.date;
+        }
+        if (ai.hour) {
+          state.rdvHour = ai.hour;
+          rdvHourSelect.value = ai.hour;
+          if (Number(ai.hour) >= 18) state.options.add("tarif_nuit");
+          else state.options.delete("tarif_nuit");
+        }
+        const note = [`Type : ${ai.type}`, ai.name ? `Prénom : ${ai.name}` : ""].filter(Boolean).join(" | ");
+        if (note && !state.descNote.includes(note)) {
+          state.descNote = state.descNote ? `${note}\n${state.descNote}` : note;
+          descNoteInput.value = state.descNote;
+        }
+        render();
+      }
+
+      window.addEventListener("tn-state-updated", () => {
+        if (panel.classList.contains("open") && ai.step === 4) {
+          renderStep();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
