@@ -1,3 +1,4 @@
+DD
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -155,6 +156,10 @@
     body.readonly-mode .tn-ai-trigger {
       pointer-events: none;
       opacity: 0.85;
+    }
+    #admin-unlock-btn {
+      pointer-events: auto !important;
+      opacity: 1 !important;
     }
     .readonly-note {
       display: none;
@@ -1422,7 +1427,7 @@
 
   <div class="tn-ai-panel" id="tn-ai-panel" aria-label="Assistant de devis Twins Nails">
     <div class="tn-ai-head">
-      <span id="tn-ai-title">Assistant Twins Nails</span>
+      <span id="tn-ai-title"><span style="color:#ff4d5a;">Assistant</span> Twins Nails</span>
       <button type="button" class="tn-ai-close" id="tn-ai-close" aria-label="Fermer">✕</button>
     </div>
     <div class="tn-ai-body" id="tn-ai-body"></div>
@@ -1444,6 +1449,7 @@
     const WHATSAPP_NUMBER = "33744508136";
     const IMGBB_API_KEY = "4d47f02fd39d0bb0a5a16ab462b999c6";
     const DUO_DISCOUNT = 3;
+    const ADMIN_CODE = "2324";
 
     const COUNTER_DEFS = [
       { key: "cnt_mains_strass_extra", label: "Strass mains (+2 offerts)", group: "mains", price: 0.5 },
@@ -1721,7 +1727,10 @@
         rh: state.rdvHour,
         phs: state.inspoItems.map(i => i.hostedUrl).filter(Boolean)
       };
-      return btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
+      return btoa(unescape(encodeURIComponent(JSON.stringify(payload))))
+        .replace(/\+/g, "-")
+        .replace(/\//g, "_")
+        .replace(/=+$/, "");
     }
 
     function getShareUrl() {
@@ -1921,25 +1930,54 @@
       }
     });
 
+    function setReadonlyMode(enabled) {
+      state.readonly = enabled;
+      document.body.classList.toggle("readonly-mode", enabled);
+      const banner = document.getElementById("readonly-banner");
+      if (!banner) return;
+      let unlockBtn = document.getElementById("admin-unlock-btn");
+      if (enabled && !unlockBtn) {
+        unlockBtn = document.createElement("button");
+        unlockBtn.id = "admin-unlock-btn";
+        unlockBtn.type = "button";
+        unlockBtn.textContent = "Déverrouiller (code)";
+        unlockBtn.style.cssText = "margin-left:8px;padding:3px 9px;border-radius:8px;border:1px solid #fff;background:#fff;color:#4a232b;font-weight:700;cursor:pointer;";
+        unlockBtn.onclick = () => {
+          const code = prompt("Code Twins Nails :");
+          if (code === ADMIN_CODE) {
+            setReadonlyMode(false);
+            alert("Mode édition activé.");
+          } else if (code !== null) {
+            alert("Code incorrect.");
+          }
+        };
+        banner.appendChild(unlockBtn);
+      }
+      if (!enabled && unlockBtn) {
+        unlockBtn.remove();
+      }
+    }
+
     try {
-      const s = new URLSearchParams(window.location.search).get("s");
-      if (s) {
-        const parsed = JSON.parse(decodeURIComponent(escape(atob(s))));
+      const rawSearch = window.location.search;
+      const match = rawSearch.match(/[?&]s=([^&]+)/);
+      if (match && match[1]) {
+        const b64 = decodeURIComponent(match[1]).replace(/-/g, "+").replace(/_/g, "/");
+        const parsed = JSON.parse(decodeURIComponent(escape(atob(b64))));
         state.size = parsed.sz || null;
         if (Array.isArray(parsed.op)) state.options = new Set(parsed.op);
         if (parsed.ct && typeof parsed.ct === "object") state.counters = { ...state.counters, ...parsed.ct };
         if (parsed.cn) { state.colorNote = parsed.cn; colorNoteInput.value = parsed.cn; }
         if (parsed.dn) { state.descNote = parsed.dn; descNoteInput.value = parsed.dn; }
         if (parsed.rd) { state.rdvDate = parsed.rd; rdvDateInput.value = parsed.rd; }
-        if (parsed.rh) { state.rdvHour = String(parsed.rh); rdvHourSelect.value = parsed.rdvHour; }
+        if (parsed.rh) { state.rdvHour = String(parsed.rh); rdvHourSelect.value = state.rdvHour; }
         const urls = Array.isArray(parsed.phs) ? parsed.phs : (parsed.ph ? [parsed.ph] : []);
         if (urls.length) {
           state.inspoItems = urls.slice(0, 3).map((u, i) => ({ name: `photo-${i + 1}`, localUrl: "", hostedUrl: u }));
           inspoStatus.textContent = `${state.inspoItems.length} photo(s) envoyée(s) par la cliente :`;
           renderInspoPreview();
         }
-        state.readonly = true;
-        document.body.classList.add("readonly-mode");
+        setReadonlyMode(true);
       }
     } catch (_) {}
 
@@ -2107,7 +2145,7 @@
         const queue = buildQueue();
         if (ai.stepIndex >= queue.length) ai.stepIndex = queue.length - 1;
         const stepId = queue[ai.stepIndex];
-        titleEl.textContent = `Assistant Twins Nails (${ai.stepIndex + 1}/${queue.length})`;
+        titleEl.innerHTML = `<span style="color:#ff4d5a;">Assistant</span> Twins Nails (${ai.stepIndex + 1}/${queue.length})`;
 
         prevBtn.disabled = ai.stepIndex === 0;
         nextBtn.disabled = stepId === "recap" || !isStepValid(stepId);
@@ -2266,16 +2304,17 @@
         } else if (stepId === "depose") {
           body.innerHTML = `
             <div class="tn-ai-msg">Dépose séparée (pour anticiper le temps de pose) :</div>
-            <div class="tn-ai-sublabel">Mains</div>
+            <div class="tn-ai-sublabel" style="color:#4a232b;">Mains</div>
             <div class="tn-ai-choices">
               <button type="button" class="tn-ai-btn ${state.options.has("depose_mains_gel") ? "active" : ""}" data-toggle-key="depose_mains_gel">Gel (15 €)</button>
               <button type="button" class="tn-ai-btn ${state.options.has("depose_mains_acrylique") ? "active" : ""}" data-toggle-key="depose_mains_acrylique">Acrylique (20 €)</button>
               <button type="button" class="tn-ai-btn ${state.options.has("depose_vernis") ? "active" : ""}" data-toggle-key="depose_vernis">Vernis (10 €)</button>
             </div>
-            <div class="tn-ai-sublabel">Pieds</div>
+            <div class="tn-ai-sublabel" style="color:#4a232b;">Pieds</div>
             <div class="tn-ai-choices">
               <button type="button" class="tn-ai-btn ${state.options.has("depose_pieds_gel") ? "active" : ""}" data-toggle-key="depose_pieds_gel">Gel (15 €)</button>
               <button type="button" class="tn-ai-btn ${state.options.has("depose_pieds_acrylique") ? "active" : ""}" data-toggle-key="depose_pieds_acrylique">Acrylique (20 €)</button>
+              <button type="button" class="tn-ai-btn ${state.options.has("depose_vernis") ? "active" : ""}" data-toggle-key="depose_vernis">Vernis (10 €)</button>
             </div>`;
         } else if (stepId === "effects_mains") {
           const fleurQty = state.counters.cnt_mains_fleur_3d || 0;
@@ -2431,12 +2470,14 @@
       });
 
       prevBtn.onclick = () => {
+        if (state.readonly) return;
         if (ai.stepIndex > 0) {
           ai.stepIndex -= 1;
           renderStep();
         }
       };
       nextBtn.onclick = () => {
+        if (state.readonly) return;
         const queue = buildQueue();
         if (ai.stepIndex < queue.length - 1 && isStepValid(queue[ai.stepIndex])) {
           ai.stepIndex += 1;
