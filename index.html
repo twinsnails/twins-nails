@@ -2169,11 +2169,13 @@
         } else if (stepId === "pedicure") {
           body.innerHTML = `
             <div class="tn-ai-msg">Option pédicure :</div>
-            <div class="tn-ai-choices">
-              <button type="button" class="tn-ai-btn ${state.options.has("vernis_naturels_pieds") ? "active" : ""}" data-toggle-key="vernis_naturels_pieds">Vernis naturels (20 €)</button>
-              <button type="button" class="tn-ai-btn ${state.options.has("pose_pedicure_complet") ? "active" : ""}" data-toggle-key="pose_pedicure_complet">Pose complète unie (27 €)</button>
-              <button type="button" class="tn-ai-btn ${state.options.has("pose_pedicure_french") ? "active" : ""}" data-toggle-key="pose_pedicure_french">Pose complète French (30 €)</button>
-            </div>`;
+          
+          <div class="tn-ai-choices">
+            <button type="button" class="tn-ai-btn ${state.options.has("vernis_naturels_pieds") ? "active" : ""}" data-toggle-key="vernis_naturels_pieds">Vernis sur ongles naturels (20 €)</button>
+            <button type="button" class="tn-ai-btn ${state.options.has("pose_pedicure_complet") ? "active" : ""}" data-toggle-key="pose_pedicure_complet">Pose complète unie (27 €)</button>
+            <button type="button" class="tn-ai-btn ${state.options.has("pose_pedicure_french") ? "active" : ""}" data-toggle-key="pose_pedicure_french">Pose complète French (30 €)</button>
+          </div>
+
         } else if (stepId === "soins") {
           body.innerHTML = `
             <div class="tn-ai-msg">Soins des pieds (trempage, callosités, gommage, massage — vernis inclus) :</div>
