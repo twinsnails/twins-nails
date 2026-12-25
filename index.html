@@ -18,7 +18,7 @@
       --border: #edd8d4;
       --accent-bg: #fceae8;
     }
-    
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
@@ -1027,7 +1027,7 @@
         <button type="button" class="option-pill" aria-pressed="false" data-key="massage_mains" data-group="mains" data-price="3"><strong>Massage mains</strong><span>+3 €</span></button>
         <button type="button" class="option-pill" aria-pressed="false" data-key="tarif_nuit" data-group="neutral" data-price="0"><strong>Prestation de nuit</strong><span>18h–00h (+5 € / heure)</span></button>
         <button type="button" class="option-pill option-span-full" aria-pressed="false" data-key="remplissage" data-group="mains" data-price="12" style="background:#f9efed;">
-          <strong>Remplissage</strong><span>+12 € — Semi-dépose + pose incluse</span>
+          <strong>Remplissage</strong><span>+12 € — Dépose d'environ 90 % de la matière existante suivie de la pose</span>
         </button>
       </div>
 
@@ -1103,9 +1103,9 @@
       <h2>Pédicure</h2>
       <p class="sub">1. Choisissez votre base pédicure :</p>
       <div class="options-grid">
-        <button type="button" class="option-pill" aria-pressed="false" data-key="vernis_naturels_pieds" data-group="pieds" data-price="20"><strong>Vernis sur ongles naturels (pieds)</strong><span>20 € — Couleur à préciser</span></button>
-        <button type="button" class="option-pill" aria-pressed="false" data-key="pose_pedicure_complet" data-group="pieds" data-price="27"><strong>Pose complète pieds (couleur unie)</strong><span>27 € — Couleur unie incluse</span></button>
-        <button type="button" class="option-pill" aria-pressed="false" data-key="pose_pedicure_french" data-group="pieds" data-price="30"><strong>Pose complète pieds (avec French)</strong><span>30 € — French incluse</span></button>
+        <button type="button" class="option-pill" aria-pressed="false" data-key="vernis_naturels_pieds" data-group="pieds" data-price="20"><strong>Vernis sur ongle naturel (pieds)</strong><span>20 € — Vernis sur ongle naturel</span></button>
+        <button type="button" class="option-pill" aria-pressed="false" data-key="pose_pedicure_complet" data-group="pieds" data-price="27"><strong>Pose complète pieds (couleur unie)</strong><span>27 € — Pose complète avec une couleur au choix</span></button>
+        <button type="button" class="option-pill" aria-pressed="false" data-key="pose_pedicure_french" data-group="pieds" data-price="30"><strong>Pose complète pieds (avec French)</strong><span>30 € — Pose complète avec French au choix</span></button>
       </div>
 
       <h3>2. Techniques &amp; Effets cumulables (Pieds)</h3>
@@ -1188,7 +1188,7 @@
           </button>
           <details class="level-details">
             <summary>Comment fonctionne la remise soin + pédicure ?</summary>
-            <div class="level-details-body">Si vous faites une pédicure et ajoutez un soin des pieds, vous bénéficiez de −15 € : le soin des pieds (30 € de base) revient donc à 15 €.</div>
+            <div class="level-details-body">Si vous faites une pédicure et ajoutez un soin des pieds, vous bénéficiez de -15 €. Le soin des pieds (30 € de base) revient donc à 15 €.</div>
           </details>
         </div>
 
@@ -1198,7 +1198,7 @@
           </button>
           <details class="level-details">
             <summary>Voir le détail soin + extension des 2 pouces (35 €)</summary>
-            <div class="level-details-body">Inclut le soin complet des pieds (trempage, grattage des callosités, gommage, massage) + l'extension des 2 pouces avec une couleur unie partout (couleur au choix).</div>
+            <div class="level-details-body">Inclut le soin complet des pieds, trempage, grattage des callosités, gommage, massage + l'extension des deux pouces avec une couleur unie partout.</div>
           </details>
         </div>
 
@@ -1208,7 +1208,7 @@
           </button>
           <details class="level-details">
             <summary>Voir le détail soin + extension des 2 pouces + French (37 €)</summary>
-            <div class="level-details-body">Inclut le soin complet des pieds + l'extension des 2 pouces avec French sur les 2 pouces (vernis simple sur les autres orteils).</div>
+            <div class="level-details-body">Inclut le soin complet des pieds + l'extension des deux pouces avec French sur les deux gros orteils et vernis simple sur les autres orteils.</div>
           </details>
         </div>
       </div>
@@ -2159,7 +2159,13 @@
             </div>`;
         } else if (stepId === "remplissage") {
           body.innerHTML = `
-            <div class="tn-ai-msg">Souhaitez-vous un <strong>remplissage</strong> (+12 €) ?</div>
+            <div class="tn-ai-msg">
+              <strong>Remplissage (+12 €)</strong>
+              — Dépose d'environ 90 %
+              de la matière existante
+              suivie de la pose.
+              Souhaitez-vous l'ajouter ?
+            </div>
             <div class="tn-ai-choices">
               <button type="button" class="tn-ai-btn ${state.options.has("remplissage") ? "active" : ""}" id="ai-remp-yes">Oui, remplissage (+12 €)</button>
               <button type="button" class="tn-ai-btn ${!state.options.has("remplissage") ? "active" : ""}" id="ai-remp-no">Non</button>
@@ -2167,21 +2173,95 @@
           document.getElementById("ai-remp-yes").onclick = () => { if (!state.readonly) { state.options.add("remplissage"); render(); renderStep(); } };
           document.getElementById("ai-remp-no").onclick = () => { if (!state.readonly) { state.options.delete("remplissage"); render(); renderStep(); } };
         } else if (stepId === "pedicure") {
+          const pedDetail = state.options.has("pose_pedicure_french")
+            ? "pose complète avec French au choix"
+            : state.options.has("pose_pedicure_complet")
+              ? "pose complète avec une couleur au choix"
+              : state.options.has("vernis_naturels_pieds")
+                ? "vernis sur ongle naturel"
+                : "";
           body.innerHTML = `
-            <div class="tn-ai-msg">Option pédicure :</div>
+            <div class="tn-ai-msg">
+              Option pédicure :
+              <span id="pedicure-detail">${pedDetail}</span>
+            </div>
             <div class="tn-ai-choices">
-              <button type="button" class="tn-ai-btn ${state.options.has("vernis_naturels_pieds") ? "active" : ""}" data-toggle-key="vernis_naturels_pieds">Vernis naturels (20 €)</button>
-              <button type="button" class="tn-ai-btn ${state.options.has("pose_pedicure_complet") ? "active" : ""}" data-toggle-key="pose_pedicure_complet">Pose complète unie (27 €)</button>
-              <button type="button" class="tn-ai-btn ${state.options.has("pose_pedicure_french") ? "active" : ""}" data-toggle-key="pose_pedicure_french">Pose complète French (30 €)</button>
+              <button
+                type="button"
+                class="tn-ai-btn ${state.options.has("vernis_naturels_pieds") ? "active" : ""}"
+                data-toggle-key="vernis_naturels_pieds"
+                onclick="document.getElementById('pedicure-detail').textContent = 'vernis sur ongle naturel'"
+              >
+                Vernis sur ongle naturel (20 €)
+              </button>
+              <button
+                type="button"
+                class="tn-ai-btn ${state.options.has("pose_pedicure_complet") ? "active" : ""}"
+                data-toggle-key="pose_pedicure_complet"
+                onclick="document.getElementById('pedicure-detail').textContent = 'pose complète avec une couleur au choix'"
+              >
+                Pose complète unie (27 €)
+              </button>
+              <button
+                type="button"
+                class="tn-ai-btn ${state.options.has("pose_pedicure_french") ? "active" : ""}"
+                data-toggle-key="pose_pedicure_french"
+                onclick="document.getElementById('pedicure-detail').textContent = 'pose complète avec French au choix'"
+              >
+                Pose complète French (30 €)
+              </button>
             </div>`;
         } else if (stepId === "soins") {
+          const soinsDetail = state.options.has("soin_pieds_rallongement_french")
+            ? "Inclut le soin complet des pieds + l'extension des deux pouces avec French sur les deux gros orteils et vernis simple sur les autres orteils."
+            : state.options.has("soin_pieds_rallongement_simple")
+              ? "Inclut le soin complet des pieds, trempage, grattage des callosités, gommage, massage + l'extension des deux pouces avec une couleur unie partout."
+              : state.options.has("supplement_soin_pieds")
+                ? "Si vous faites une pédicure et ajoutez un soin des pieds, vous bénéficierez de -15 €. Le soin des pieds (30 € de base) revient donc à 15 €."
+                : state.options.has("soin_pieds_complet")
+                  ? "trempage, callosités, gommage, massage — vernis inclus"
+                  : "";
           body.innerHTML = `
-            <div class="tn-ai-msg">Soins des pieds (trempage, callosités, gommage, massage — vernis inclus) :</div>
+            <div class="tn-ai-msg">
+              Soins des pieds
+              (trempage, callosités,
+              gommage, massage —
+              vernis inclus) :
+              <span id="soins-detail">${soinsDetail}</span>
+            </div>
             <div class="tn-ai-choices">
-              <button type="button" class="tn-ai-btn ${state.options.has("soin_pieds_complet") ? "active" : ""}" data-toggle-key="soin_pieds_complet">Soin complet (30 €)</button>
-              <button type="button" class="tn-ai-btn ${state.options.has("supplement_soin_pieds") ? "active" : ""}" data-toggle-key="supplement_soin_pieds">Remise soin + pédicure (−15 €)</button>
-              <button type="button" class="tn-ai-btn ${state.options.has("soin_pieds_rallongement_simple") ? "active" : ""}" data-toggle-key="soin_pieds_rallongement_simple">Soin + 2 pouces unie (35 €)</button>
-              <button type="button" class="tn-ai-btn ${state.options.has("soin_pieds_rallongement_french") ? "active" : ""}" data-toggle-key="soin_pieds_rallongement_french">Soin + 2 pouces French (37 €)</button>
+              <button
+                type="button"
+                class="tn-ai-btn ${state.options.has("soin_pieds_complet") ? "active" : ""}"
+                data-toggle-key="soin_pieds_complet"
+                onclick="document.getElementById('soins-detail').textContent = 'trempage, callosités, gommage, massage — vernis inclus'"
+              >
+                Soin complet (30 €)
+              </button>
+              <button
+                type="button"
+                class="tn-ai-btn ${state.options.has("supplement_soin_pieds") ? "active" : ""}"
+                data-toggle-key="supplement_soin_pieds"
+                onclick="document.getElementById('soins-detail').textContent = 'Si vous faites une pédicure et ajoutez un soin des pieds, vous bénéficierez de -15 €. Le soin des pieds (30 € de base) revient donc à 15 €.'"
+              >
+                Remise soin + pédicure (−15 €)
+              </button>
+              <button
+                type="button"
+                class="tn-ai-btn ${state.options.has("soin_pieds_rallongement_simple") ? "active" : ""}"
+                data-toggle-key="soin_pieds_rallongement_simple"
+                onclick="document.getElementById('soins-detail').textContent = &quot;Inclut le soin complet des pieds, trempage, grattage des callosités, gommage, massage + l'extension des deux pouces avec une couleur unie partout.&quot;"
+              >
+                Soin + 2 pouces unie (35 €)
+              </button>
+              <button
+                type="button"
+                class="tn-ai-btn ${state.options.has("soin_pieds_rallongement_french") ? "active" : ""}"
+                data-toggle-key="soin_pieds_rallongement_french"
+                onclick="document.getElementById('soins-detail').textContent = &quot;Inclut le soin complet des pieds + l'extension des deux pouces avec French sur les deux gros orteils et vernis simple sur les autres orteils.&quot;"
+              >
+                Soin + 2 pouces French (37 €)
+              </button>
             </div>`;
         } else if (stepId === "depose") {
           body.innerHTML = `
@@ -2392,9 +2472,3 @@
   </script>
 </body>
 </html>
-```[cite: 10]
-
-### Ce qui est en ordre dans ce bloc
-* **Petits strass (mains & pieds)** : 2 offerts, puis **+0,50 €** par doigt / orteil supplémentaire via les compteurs.
-* **Compteurs motifs à l'unité** : grille ajoutée dans `#depose` avec **grosses strass dorées/argentées (0,50 €)**, **papillon (0,50 €)** et **lettre (1,00 €)**, branchée sur le calcul du total et le message WhatsApp.
-* **Aucun texte parasite** après `</html>` (et rappel : si tu avais un PDF non joint ici, il n'y a pas de contenu PDF intégré dedans).
